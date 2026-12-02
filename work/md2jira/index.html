@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>md2jira — Case Study by Ritesh Dhekane</title>
+    <meta name="description" content="Write a project plan in Markdown and create every Jira epic and ticket in one go. Built by Ritesh Dhekane with Node.js, Jira Cloud REST API, GitHub Pages." />
+    <meta name="author" content="Ritesh Dhekane" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ritesh Dhekane" />
+    <meta property="og:title" content="md2jira — Case Study by Ritesh Dhekane" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:description" content="Write a project plan in Markdown and create every Jira epic and ticket in one go. Built by Ritesh Dhekane with Node.js, Jira Cloud REST API, GitHub Pages." />
+    <meta property="og:url" content="https://ritesh-dhekane.github.io/work/md2jira" />
+    <meta property="og:image" content="https://ritesh-dhekane.github.io/og/md2jira.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://ritesh-dhekane.github.io/og/md2jira.png" />
+    <link rel="canonical" href="https://ritesh-dhekane.github.io/work/md2jira" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="/media/mechanism-640.webp" />
+    <meta name="theme-color" content="#F5F3EF" />
+    <script>
+      // Before first paint: mark that JavaScript runs (enables scroll reveals) and set the theme —
+      // the visitor's saved choice, else light (the default look).
+      document.documentElement.classList.add('js')
+      try {
+        var t = localStorage.getItem('theme')
+        document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light'
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light'
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index-Byk2lUIc.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-QCjC256s.css">
+      <script type="application/ld+json">[{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://ritesh-dhekane.github.io/#person","name":"Ritesh Dhekane","url":"https://ritesh-dhekane.github.io/","image":"https://ritesh-dhekane.github.io/og/default.png","jobTitle":"Full-stack Developer","description":"Full-stack developer. Web apps, SaaS products and AI tools for people who need them to just work.","email":"mailto:ritesh.dhekane@outlook.com","address":{"@type":"PostalAddress","addressLocality":"Pune","addressRegion":"Maharashtra","addressCountry":"IN"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Pratibha Institute of Business Management, Pune"},{"@type":"CollegeOrUniversity","name":"Dr. D. Y. Patil Science and Computer Science College, Pune"}],"knowsAbout":["Java","Spring Boot","Spring Security","REST APIs","JPA / Hibernate","Node.js","Hono","Python","Flask","React","TypeScript","JavaScript","Vite","Tailwind CSS","React Router","TanStack Query","MUI","React Native","Expo","SQLite","PWA","PostgreSQL","SQL","Drizzle ORM","Flyway","SQLite","Apache Spark","AWS S3","AWS Cognito","Azure Data Factory"],"knowsLanguage":["English","Hindi","Marathi"],"sameAs":["https://github.com/Ritesh-Dhekane","https://www.linkedin.com/in/riteshdhekane"]},{"@type":"SoftwareApplication","name":"md2jira","description":"Write a project plan in Markdown and create every Jira epic and ticket in one go.","url":"https://ritesh-dhekane.github.io/work/md2jira","image":"https://ritesh-dhekane.github.io/media/md2jira.webp","applicationCategory":"WebApplication","operatingSystem":"Web","sameAs":"https://ritesh-dhekane.github.io/md2jira/","codeRepository":"https://github.com/Ritesh-Dhekane/md2jira","keywords":"Node.js, Jira Cloud REST API, GitHub Pages","author":{"@id":"https://ritesh-dhekane.github.io/#person"},"creator":{"@id":"https://ritesh-dhekane.github.io/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Work","item":"https://ritesh-dhekane.github.io/work"},{"@type":"ListItem","position":2,"name":"md2jira","item":"https://ritesh-dhekane.github.io/work/md2jira"}]}]}]</script>
+  </head>
+  <body>
+    <div id="root"><canvas class="backdrop" aria-hidden="true"></canvas><a class="skip-link" href="#main">Skip to content</a><header class="topbar"><div class="wrap"><a class="brand" href="/" data-discover="true">Ritesh Dhekane</a><nav class="nav" aria-label="Main"><a aria-current="page" class="active" href="/work" data-discover="true">Work</a><a class="" href="/lab" data-discover="true">Lab</a><a class="" href="/about" data-discover="true">About</a><a class="" href="/contact" data-discover="true">Contact</a></nav><span class="status">Available for new projects</span><button type="button" class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path></svg></button></div></header><main id="main" class="wrap page-enter"><!--$--><article><header class="case-head"><p class="breadcrumb"><a href="/work" data-discover="true">Work</a> / <!-- -->md2jira</p><span class="status-pill" data-status="Open source">Open source</span><h1 class="h1">md2jira</h1><p class="lede">Write a project plan in Markdown and create every Jira epic and ticket in one go.</p><div class="actions"><a class="btn btn-primary" href="https://ritesh-dhekane.github.io/md2jira/" target="_blank" rel="noopener noreferrer">Open live site ↗</a><a class="btn btn-secondary" href="https://github.com/Ritesh-Dhekane/md2jira" target="_blank" rel="noopener noreferrer">Source code ↗</a></div><dl class="facts-sheet"><div><dt class="label">Role</dt><dd>Solo developer</dd></div><div><dt class="label">Built with</dt><dd>Node.js, Jira Cloud REST API, GitHub Pages</dd></div><div><dt class="label">Type</dt><dd>Open source, Tools</dd></div></dl></header><div class="case-shot"><figure class="browser"><div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div><img src="/media/md2jira.webp" alt="md2jira screenshot" width="1200" height="750" loading="eager" decoding="async"/></figure></div><div class="prose"><h2>The problem</h2>
+<p>Planning a project in Jira means typing the same thing twice: once in a plan you can read and discuss, and
+again as dozens of epics and tickets, one form at a time. The plan and the board drift apart, and nobody
+wants to retype ninety tickets after a planning session.</p>
+<h2>What I built</h2>
+<p>md2jira is a small command-line tool that turns a Markdown plan into Jira Cloud issues. Headings become
+epics, bullets become tickets, <code>(M)</code> sizes become story points, and <code>AC:</code> lines become acceptance criteria in
+the ticket description. You write the plan once, check it with a dry run, then create everything in one go.
+I built it for a real client plan and used it to create 90 issues from one file.</p>
+<h2>How it works</h2>
+<ul>
+<li><strong>Plain Markdown in, Jira out.</strong> A short parser reads <code>## Epic</code> sections and <code>- **Ticket (M).**</code> bullets,
+with optional <code>AC:</code>, <code>Do:</code> and <code>Labels:</code> lines. Sections without tickets are skipped.</li>
+<li><strong>Safe by default.</strong> Without <code>--apply</code> it only prints what it would create. <code>--only &quot;Epic&quot;</code> and <code>--max 2</code>
+let you try a couple of real issues first.</li>
+<li><strong>Never duplicates.</strong> Every created issue key goes into a state file, so running the same plan again
+skips what already exists.</li>
+<li><strong>Rich descriptions.</strong> Jira&#x27;s REST API v3 doesn&#x27;t take Markdown, so acceptance criteria and steps are
+converted to Atlassian Document Format (headed bullet lists).</li>
+<li><strong>No dependencies.</strong> About 260 lines of plain Node 22 (built-in <code>fetch</code> and <code>node --test</code>); the API token
+is only read from the environment or a git-ignored <code>.env</code>.</li>
+</ul>
+<h2>Interesting parts</h2>
+<ul>
+<li>Story points are a custom field whose ID differs per Jira site, and some spaces hide it from the create
+screen. md2jira looks the field up by name, sends points with the new issue when it can, falls back to
+setting them right after creation, and if Jira refuses both it still creates the tickets and tells you to
+add the field and rerun with <code>--fix-points</code>.</li>
+<li>Works with both team-managed and company-managed spaces by linking tickets to epics through the <code>parent</code>
+field.</li>
+<li>One folder per Jira project, each with its own plan, config and state file, so the same tool serves several
+boards.</li>
+</ul>
+<h2>What I learned</h2>
+<p>How much friction a tiny tool can remove when it&#x27;s careful: a dry run, a small first test and a state file
+make people comfortable pointing a script at a shared Jira board. The docs page shows a plan turning into
+Jira issues, and the code is open source under the MIT license.</p></div><a class="next-card" href="/work/slidecraft" data-discover="true"><span><span class="label">Next project</span><span class="h3" style="display:block;margin-top:6px">SlideCraft</span></span><span aria-hidden="true">→</span></a><p style="margin-top:16px"><a href="/work" data-discover="true">← Back to all projects</a></p><section class="closing" aria-labelledby="case-cta"><h2 id="case-cta" class="h2">Need something like <!-- -->md2jira<!-- -->?</h2><div class="contact-links"><a class="btn btn-primary" href="https://wa.me/919322527567?text=Hi%20Ritesh%2C%20I%20saw%20your%20portfolio%20and%20wanted%20to%20talk%20about%20something%20like%20md2jira." target="_blank" rel="noopener noreferrer">Send a message</a><a class="btn btn-secondary" href="https://github.com/Ritesh-Dhekane" target="_blank" rel="noopener noreferrer" aria-label="Ritesh Dhekane on GitHub"><svg class="social-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a><a class="btn btn-secondary" href="https://www.linkedin.com/in/riteshdhekane" target="_blank" rel="noopener noreferrer" aria-label="Ritesh Dhekane on LinkedIn"><svg class="social-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.15C0 .52.53 0 1.18 0h13.64C15.47 0 16 .52 16 1.15v13.7c0 .63-.53 1.15-1.18 1.15H1.18C.53 16 0 15.48 0 14.85V1.15zm4.94 12.24V6.17H2.54v7.22h2.4zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25h.01zm4.91 8.21V9.36c0-.22.02-.43.08-.58.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.86h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19V6.17H6.25c.03.68 0 7.22 0 7.22h2.4z"></path></svg>LinkedIn</a><p class="contact-direct">or message me directly on<!-- --> <a href="https://wa.me/919322527567?text=Hi%20Ritesh%2C%20I%20saw%20your%20portfolio%20and%20wanted%20to%20talk%20about%20something%20like%20md2jira." target="_blank" rel="noopener noreferrer">WhatsApp</a> <!-- -->or by<!-- --> <a href="mailto:ritesh.dhekane@outlook.com?subject=About%20something%20like%20md2jira">email</a></p></div></section></article><!--/$--></main><relay-button source="portfolio" kind="contact" whatsapp="919322527567" email="ritesh.dhekane@outlook.com" greeting="Hi Ritesh," subject="Portfolio enquiry" fields="name,email,phone,company,topic,budget,timeline,message" label="Let&#x27;s talk" heading="Let&#x27;s talk" intro="Tell me a little about what you need. Every field is optional."></relay-button><footer class="footer"><div class="wrap"><span>© <!-- -->2026<!-- --> <!-- -->Ritesh Dhekane<!-- --> · <!-- -->Pune, Maharashtra, India</span><nav aria-label="Elsewhere"><a class="footer-social" href="https://github.com/Ritesh-Dhekane" target="_blank" rel="noopener noreferrer" aria-label="Ritesh Dhekane on GitHub"><svg class="social-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a><a class="footer-social" href="https://www.linkedin.com/in/riteshdhekane" target="_blank" rel="noopener noreferrer" aria-label="Ritesh Dhekane on LinkedIn"><svg class="social-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.15C0 .52.53 0 1.18 0h13.64C15.47 0 16 .52 16 1.15v13.7c0 .63-.53 1.15-1.18 1.15H1.18C.53 16 0 15.48 0 14.85V1.15zm4.94 12.24V6.17H2.54v7.22h2.4zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25h.01zm4.91 8.21V9.36c0-.22.02-.43.08-.58.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.86h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19V6.17H6.25c.03.68 0 7.22 0 7.22h2.4z"></path></svg>LinkedIn</a></nav></div></footer></div>
+    <noscript>
+      Ritesh Dhekane — full-stack developer. Email ritesh.dhekane@outlook.com or WhatsApp +91 93225 27567.
+    </noscript>
+    <script src="https://ritesh-dhekane.github.io/relay/v1/relay.js" defer></script>
+  </body>
+</html>
