@@ -6,6 +6,11 @@
 <meta name="description" content="A plain calendar for 2000 to 2100 that shows how much of the year is done, with Indian festivals and public holidays.">
 <title>Calendar</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='10' width='52' height='48' rx='8' fill='white' stroke='%23111113' stroke-width='4'/%3E%3Cpath d='M6 24h52' stroke='%23c62828' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Calendar">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -148,21 +153,21 @@ td.hol a{font-weight:600}
 @media (min-width:701px) and (min-height:640px){.month .cell{min-height:calc((100cqh - 30px)/var(--rows) - 13px)}}
 .made{border-top:1px solid var(--line);padding-top:10px;color:var(--muted)}
 .panel .made{margin-top:12px}
-.sky{position:fixed;z-index:-1;inset:0;background:linear-gradient(var(--top),var(--bg) 82%)}
+.sky{position:fixed;z-index:-1;inset:0;background:linear-gradient(var(--top),var(--mid) 45%,var(--bg) 82%)}
 .skyon{--ground:max(18%,84px)}
-.air{position:absolute;inset:0 0 var(--ground);overflow:hidden;border-bottom:1px solid var(--line)}
+.air{position:absolute;inset:0 0 var(--ground);clip-path:inset(-50vh 0 0);border-bottom:1px solid var(--line)}
 .arc{position:absolute;inset:0;width:100%;height:100%}
 .arc path{stroke:var(--text);stroke-width:1;stroke-dasharray:1 7;opacity:.35;vector-effect:non-scaling-stroke}
 .sunball,.nightmoon{position:absolute;width:clamp(84px,17vmin,170px);aspect-ratio:1;border-radius:50%;translate:-50% -50%}
 .sunball{background:radial-gradient(circle at 50% 45%,#fff6d8,#ffd977 62%,#ffc45c);box-shadow:0 0 9vmin 3vmin #ffd97799}
 .nightmoon{width:clamp(50px,11vmin,110px);opacity:0}
 .nightmoon .luna{width:100%;height:100%}
-.sunball[hidden],.moonup .arc{display:none}
+.sunball[hidden],.moonup .arc,.stars{display:none}
+.starry .stars{display:block;position:absolute;width:2px;height:2px;border-radius:50%;color:#ffffff80;box-shadow:7vw 9vh,16vw 31vh 0 -.4px,23vw 5vh,31vw 17vh 0 -.4px,38vw 48vh 0 -.4px,46vw 7vh,55vw 13vh 0 -.4px,63vw 4vh 0 -.4px,71vw 20vh,79vw 11vh 0 -.4px,86vw 36vh,94vw 15vh 0 -.4px,5vw 55vh,27vw 66vh 0 -.4px,68vw 60vh,91vw 68vh 0 -.4px}
 .horizon{position:absolute;inset:calc(100% - var(--ground)) 0 auto;display:grid;grid-template-columns:1fr auto 1fr;padding:10px clamp(14px,3vmin,44px);text-align:center;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.rise{text-align:left}
-.set{text-align:right}
-.horizon h1{color:var(--text)}
-.horizon .lunar{justify-content:center;margin-top:4px;font-size:16px}
+.rise,.set{grid-row:1;text-align:left}
+.set{grid-column:3;text-align:right}
+.horizon .lunar{justify-content:center;font-size:16px}
 .skyon .now{padding-bottom:18vh}
 .skyon .panel{background:var(--bg)}
 .switch{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:32px;font-weight:500;font-size:14px;cursor:pointer}
@@ -207,13 +212,18 @@ td.hol a{font-weight:600}
   .short{display:inline}
   .long,.begins{display:none}
   .list li{padding:11px 0;font-size:16px}
-  .now,.skyon .now{padding-bottom:0}
+  .now{padding-bottom:0}
+  .on{font-size:16px}
+  .left{margin-bottom:24px}
   .rest{display:none}
   .skyon{--ground:max(22%,140px + env(safe-area-inset-bottom))} /* clears the button bar */
-  .horizon time{display:block}
-  .horizon .lunar{grid-column:1/-1;font-size:14px}
+  /* The sun and moon sit half sunk on the horizon and slide along it; nothing is drawn behind the numbers. */
+  .skyon .now{padding-bottom:calc(var(--ground) + 6dvh - 72px - env(safe-area-inset-bottom))}
+  .arc{display:none}
+  .sunball,.nightmoon{width:76px}
+  .sunball{box-shadow:0 0 70px 26px #ffdf9ab3}
+  .horizon .lunar{grid-column:1/-1;margin-top:4px;font-size:14px}
   .percent{font-size:30vw}
-  .left{font-size:clamp(13px,3.9vw,17px)}
   /* the time fields can be wide (am/pm), so the clock sits between their labels */
   .times{position:relative;grid-template-columns:1fr 1fr}
   .times input{height:48px}
@@ -232,6 +242,10 @@ td.hol a{font-weight:600}
 <p>Dot: festival or holiday</p>
 <p>* Depends on the moon, may be a day off</p>
 <p class="made">Made with <span class="red" role="img" aria-label="love">♥</span> by <a href="/">Ritesh</a><br><a href="/lab/">More from the Lab</a></p>
+</div>
+<div class="panel" id="fullhelp" popover>
+<p>This browser cannot show a page full screen.</p>
+<p>Tap <b>Share</b>, then <b>Add to Home Screen</b>, and open the calendar from there. If you are inside another app, open this page in your browser first.</p>
 </div>
 <div class="panel" id="settings" popover>
 <label class="switch">Moon<input type="checkbox" role="switch" data-show="moon"></label>
@@ -379,7 +393,8 @@ function yearBar() {
 }
 
 const ICON = (d, name = '') => `<svg class="${name}" viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
-const FULL = document.fullscreenEnabled
+// iPhones and some in-app browsers cannot do this, so there the button explains the home screen instead.
+const FULL = document.fullscreenEnabled || !matchMedia('(display-mode: standalone)').matches
   ? `<button class="btn icon" id="full" aria-label="Full screen" title="Full screen (F)">${ICON('M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10')}</button>` : '';
 const isDark = () => document.documentElement.dataset.theme === 'dark';
 const THEME = () => `<button class="btn icon" id="theme" aria-label="Dark mode" aria-pressed="${isDark()}" title="Light or dark">${ICON('M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z', 'moon')}${ICON('M10.8 8a2.8 2.8 0 1 1-5.6 0 2.8 2.8 0 0 1 5.6 0zM8 1v1.2M8 13.8V15M1 8h1.2M13.8 8H15M3.05 3.05l.85.85M12.1 12.1l.85.85M3.05 12.95l.85-.85M12.1 3.9l.85-.85', 'sun')}</button>`;
@@ -416,7 +431,7 @@ function yearPage() {
 function monthPage(m) {
   const list = DAYS.filter(x => x.d.startsWith(iso(m, 1).slice(0, 8))).map(x => {
     const d = +x.d.slice(8);
-    return `<li><time datetime="${x.d}">${WEEK[weekday(m, d)].slice(0, 3)} ${d} ${MONTHS[m - 1].slice(0, 3)}</time><span class="${x.hol ? 'red' : ''}">${label(x)}</span></li>`;
+    return `<li><time datetime="${x.d}">${WEEK[weekday(m, d)].slice(0, 3)} ${d} ${MONTHS[m - 1].slice(0, 3)}<span class="${x.hol ? 'red' : ''}">${label(x)}</span></li>`;
   }).join('');
   return `${yearBar()}<header class="top"><div class="title"><h1 tabindex="-1">${MONTHS[m - 1]} ${YEAR}</h1>${marathiTitle(m)}</div><nav aria-label="Calendar"><span class="main">${pager(monthAt(m - 1), `<a href="#${YEAR}">Year</a>`, monthAt(m + 1))}${TODAY}</span>${THEME()}${FULL}${GEAR}${INFO}</nav></header>
 <div class="grid">${table(m, true)}</div>${list ? `<ul class="list">${list}</ul>` : ''}`;
@@ -454,48 +469,64 @@ function sunTimes(date) {
   return { rise: at(half), set: at(-half) };
 }
 
-// Sky colours, top and bottom, by minutes from sunrise (first half) and sunset (second half).
-const DAWN = [[-85, '#0b1026', '#1b2347'], [-42, '#2f2f5e', '#4a3560'], [-34, '#cfb6cf', '#eeb09c'], [-5, '#e3c3cf', '#fbc6a4'], [35, '#f8e2c6', '#fde0ae'], [150, '#dcecf9', '#fdf3dd'], [300, '#d3e8fb', '#f1f8fe']];
-const DUSK = [[-240, '#d3e8fb', '#f1f8fe'], [-110, '#dbe9f6', '#fdebc8'], [-30, '#f9d3a8', '#f8b683'], [5, '#e0a5b5', '#f6a58c'], [34, '#cda4c8', '#e59a9c'], [42, '#3a2f62', '#533660'], [90, '#0b1026', '#1b2347']];
+// Sky colours, top, middle and bottom, by minutes from sunrise (first half) and sunset (second half).
+const DAWN = [[-85, '#0b1026', '#141b3c', '#232a55'], [-42, '#2c2c5c', '#3b335f', '#4f3a61'], [-34, '#c9b6d9', '#dcb2c6', '#eeb09c'], [-5, '#a9c1ea', '#ecc6cf', '#ffcf9c'], [35, '#b4d6f7', '#dbe8f4', '#ffe6b8'], [150, '#b6dbfb', '#d9edfd', '#f6f6ec'], [300, '#a9d5fb', '#cfe8fd', '#eef8ff']];
+const DUSK = [[-240, '#a9d5fb', '#cfe8fd', '#eef8ff'], [-110, '#b5d6f6', '#dfe6ee', '#fdebc4'], [-30, '#b7b8e2', '#f2c2b8', '#ffcf8c'], [5, '#a99bd0', '#e8a3b0', '#ffbb80'], [34, '#c0a6d4', '#d79fba', '#e79c98'], [42, '#2c2a5c', '#3d3061', '#533660'], [90, '#0b1026', '#141b3c', '#232a55']];
 function skyAt(now, { rise, set }) {
   const dawn = now < (rise + set) / 2, stops = dawn ? DAWN : DUSK, m = (now - (dawn ? rise : set)) / 60;
   const i = Math.max(1, stops.findIndex(([at]) => at >= m)), end = m > stops.at(-1)[0];
   const [a, b] = end ? [stops.at(-1), stops.at(-1)] : [stops[i - 1], stops[i]];
   const k = end ? 0 : Math.min(1, Math.max(0, (m - a[0]) / (b[0] - a[0])));
   const mix = n => '#' + [1, 3, 5].map(j => Math.round(parseInt(a[n].slice(j, j + 2), 16) * (1 - k) + parseInt(b[n].slice(j, j + 2), 16) * k).toString(16).padStart(2, '0')).join('');
-  return { top: mix(1), bottom: mix(2), night: dawn ? m < -38.2 : m > 38.2 };
+  return { top: mix(1), mid: mix(2), bottom: mix(3), night: dawn ? m < -38.2 : m > 38.2 };
 }
 
-function skyPage(title) {
+function skyPage() {
   if (!SHOW.sky) return '';
   const { rise, set } = sunTimes(DAY), t = marathi() && SHOW.moon && tithiOf(DAY);
   const arc = Array.from({ length: 41 }, (_, i) => `${8 + 84 * i / 40} ${100 - 82 * Math.sin(Math.PI * i / 40)}`).join('L');
-  return `<div class="sky"><div class="air"><svg class="arc" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${arc}"/></svg><span class="sunball"></span>${t ? `<span class="nightmoon">${moon(t.n, CRATERS)}</span>` : ''}</div>
-<div class="horizon"><span class="rise">Sunrise <time>${clockText(rise)}</time></span>${title}<span class="set">Sunset <time>${clockText(set)}</time></span></div></div>`;
+  return `<div class="sky"><span class="stars"></span><div class="air"><svg class="arc" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${arc}"/></svg><span class="sunball"></span>${t ? `<span class="nightmoon">${moon(t.n, CRATERS)}</span>` : ''}</div>
+<div class="horizon"><span class="rise">Sunrise ${clockText(rise)}</span>${marathiDay()}<span class="set">Sunset ${clockText(set)}</span></div></div>`;
 }
 function paintSky(now) {
   const style = document.body.style;
-  if (!SHOW.sky || !DAY) { document.body.removeAttribute('style'); return; }
+  const tint = document.querySelector('[name=theme-color]'); // the browser's own bar
+  if (!SHOW.sky || !DAY) { document.body.removeAttribute('style'); tint.content = isDark() ? '#111113' : '#ffffff'; return; }
   const sun = sunTimes(DAY), sky = skyAt(now, sun);
   const vars = sky.night
     ? { '--text': '#fff', '--red': '#f29a92', '--today': '#5cc486', '--muted': '#e6e6f0', '--line': '#ffffff3d', '--soft': '#ffffff1f' }
-    : { '--text': '#111113', '--red': '#8f2323', '--today': '#1f7a3a', '--muted': '#222228', '--line': '#1111132e', '--soft': '#ffffff59' };
+    : { '--text': '#111113', '--red': '#6b0f16', '--today': '#1f7a3a', '--muted': '#222228', '--line': '#1111132e', '--soft': '#ffffff59' };
   for (const k in vars) style.setProperty(k, vars[k]);
   style.setProperty('--top', sky.top);
+  style.setProperty('--mid', sky.mid);
+  tint.content = sky.top;
   style.setProperty('--bg', sky.bottom);
   style.colorScheme = sky.night ? 'dark' : 'light';
   // 0 is rising and 1 is setting; a little beyond both, so the disc sinks behind the horizon.
   const up = (now - sun.rise) / (sun.set - sun.rise), night = ((now - sun.set + 86400) % 86400) / (86400 - sun.set + sun.rise);
   const ball = document.querySelector('.sunball'), nightMoon = document.querySelector('.nightmoon');
   ball.hidden = up < -0.06 || up > 1.06;
-  ball.style.left = `${8 + 84 * up}%`;
-  ball.style.top = `${100 - 82 * Math.sin(Math.PI * up)}%`;
-  if (nightMoon) { // stays high, above the numbers, and fades in and out
-    nightMoon.style.left = `${10 + 80 * night}%`;
-    nightMoon.style.top = `${28 - 11 * Math.sin(Math.PI * night)}%`;
-    nightMoon.style.opacity = up < 0 || up > 1 ? Math.min(0.95, night * 14, (1 - night) * 14) : 0;
+  const phone = matchMedia('(max-width:700px)').matches, isNight = up < 0 || up > 1;
+  // Phones: along the horizon, rising out of it at one end and sinking at the other.
+  const slide = (el, f) => {
+    el.style.left = `${14 + 72 * f}%`;
+    el.style.top = `calc(100% + ${(50 * (1 - Math.min(1, Math.max(0, (Math.min(f, 1 - f) + 0.05) / 0.08)))).toFixed(1)}px)`;
+  };
+  if (phone) slide(ball, up);
+  else {
+    ball.style.left = `${8 + 84 * up}%`;
+    ball.style.top = `${100 - 82 * Math.sin(Math.PI * up)}%`;
   }
-  document.body.classList.toggle('moonup', up < 0 || up > 1);
+  if (nightMoon) {
+    if (phone) slide(nightMoon, night);
+    else { // stays high, above the numbers
+      nightMoon.style.left = `${10 + 80 * night}%`;
+      nightMoon.style.top = `${28 - 11 * Math.sin(Math.PI * night)}%`;
+    }
+    nightMoon.style.opacity = isNight ? Math.min(0.95, night * 14, (1 - night) * 14) : 0;
+  }
+  document.body.classList.toggle('moonup', isNight);
+  document.body.classList.toggle('starry', sky.night);
 }
 
 function dayNow() {
@@ -515,9 +546,8 @@ function dayPage() {
   const isToday = DAY === today, name = short(WEEK[new Date(DAY).getUTCDay()]);
   const title = today.startsWith(y) ? `${name}, ${d} ${MONTHS[m - 1]}` : `${name}, ${d} ${short(MONTHS[m - 1])} ${y}`;
   const on = DAYS.filter(x => x.d === DAY).map(x => `<span class="${x.hol ? 'red' : ''}">${label(x)}</span>`).join(' · ');
-  const heading = `<div class="title"><h1 tabindex="-1">${title}</h1>${marathiDay()}</div>`; // with the sky on, it sits below the horizon
-  return `<header class="top">${SHOW.sky ? '' : heading}<nav aria-label="Calendar"><span class="main">${pager(dayAt(-1), `<a href="#${y}-${m}">Month</a>`, dayAt(1))}${isToday ? '' : TODAY}</span>${SHOW.sky ? '' : THEME()}${FULL}${GEAR}${INFO}</nav></header>
-${skyPage(heading)}<div class="now">${on ? `<p class="on">${on}</p>` : ''}${isToday ? todayBody() : otherBody()}</div>`;
+  return `<header class="top"><div class="title"><h1 tabindex="-1">${title}</h1>${SHOW.sky ? '' : marathiDay()}</div><nav aria-label="Calendar"><span class="main">${pager(dayAt(-1), `<a href="#${y}-${m}">Month</a>`, dayAt(1))}${isToday ? '' : TODAY}</span>${SHOW.sky ? '' : THEME()}${FULL}${GEAR}${INFO}</nav></header>
+${skyPage()}<div class="now">${on ? `<p class="on">${on}</p>` : ''}${isToday ? todayBody() : otherBody()}</div>`;
 }
 function todayBody() {
   const { clock, percent, text } = dayNow();
@@ -588,6 +618,7 @@ app.addEventListener('touchend', e => {
 function toggleFull() {
   if (document.fullscreenElement) document.exitFullscreen();
   else if (document.fullscreenEnabled) document.documentElement.requestFullscreen().catch(() => {});
+  else document.getElementById('fullhelp').showPopover();
 }
 
 function toggleTheme(button) {
@@ -595,6 +626,7 @@ function toggleTheme(button) {
   document.documentElement.dataset.theme = theme;
   button.setAttribute('aria-pressed', theme === 'dark');
   try { localStorage.setItem('calendar-theme', theme); } catch {}
+  paintSky(dayNow().now);
   const url = new URL(location); // or a ?theme= link would undo the choice on reload
   url.searchParams.delete('theme');
   history.replaceState(null, '', url);
