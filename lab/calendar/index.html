@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A plain 2027 calendar that shows how much of the year is done, with Indian festivals and public holidays.">
-<title>Calendar 2027</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A plain calendar for 2000 to 2100 that shows how much of the year is done, with Indian festivals and public holidays.">
+<title>Calendar</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='10' width='52' height='48' rx='8' fill='white' stroke='%23111113' stroke-width='4'/%3E%3Cpath d='M6 24h52' stroke='%23c62828' stroke-width='6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,7 +34,7 @@ h1:focus{outline:none}
 .bar:focus-visible{outline:2px solid var(--text);outline-offset:3px}
 .tip{position:absolute;z-index:1;top:14px;left:clamp(110px,calc(var(--done-pc)*1%),calc(100% - 110px));transform:translateX(-50%);padding:7px 12px;border-radius:8px;background:var(--text);color:var(--bg);font-size:13px;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none;opacity:0;transition:opacity .15s}
 .bar:hover .tip,.bar:focus .tip{opacity:1}
-nav{display:flex;align-items:center;gap:8px;margin-left:auto}
+nav{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;margin-left:auto}
 .btn,.seg{height:36px;border:1px solid var(--line);border-radius:18px;background:none;color:inherit;font:500 13px/1 'Inter',system-ui,sans-serif}
 .btn,.seg>*{display:inline-flex;align-items:center;justify-content:center;padding:0 14px;text-decoration:none;cursor:pointer}
 .seg{display:inline-flex;overflow:hidden}
@@ -42,7 +42,11 @@ nav{display:flex;align-items:center;gap:8px;margin-left:auto}
 .seg .arrow{width:38px;padding:0}
 .seg a:focus-visible{outline-offset:-3px;border-radius:18px}
 .seg .off{color:var(--muted);opacity:.4;cursor:default}
-.btn:hover,.seg a:hover{background:var(--soft)}
+.pick{position:relative}
+.pick select{position:absolute;inset:0;width:100%;opacity:0;font-size:16px;cursor:pointer}
+.pick select option{background:var(--bg);color:var(--text)}
+.pick:focus-within{outline:2px solid var(--text);outline-offset:-3px;border-radius:18px}
+.btn:hover,.pick:hover,.seg a:hover{background:var(--soft)}
 .icon{width:36px;padding:0;color:var(--muted)}
 .icon:hover{color:var(--text)}
 [data-theme=dark] .moon,:root:not([data-theme=dark]) .sun{display:none}
@@ -61,20 +65,16 @@ svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;strok
 .times label{display:grid;gap:6px;color:var(--muted);font-size:13px}
 .times label:last-child{text-align:right}
 .times input{height:40px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--text);font:500 16px 'Inter',system-ui,sans-serif}
-@media (max-width:480px){ /* the time fields can be wide (am/pm), so the clock sits between their labels */
-  .times{position:relative;grid-template-columns:1fr 1fr}
-  .clock{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:15px;line-height:19px}
-}
 .times input:focus-visible{outline:2px solid var(--text);outline-offset:2px}
-.key{inset:84px 20px auto auto;margin:0;max-width:270px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font-size:13px;box-shadow:0 8px 30px rgb(0 0 0/.1)}
-.key p{margin:0}
-.key p+p{margin-top:6px}
+.panel{inset:84px 20px auto auto;margin:0;max-width:270px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font-size:13px;box-shadow:0 8px 30px rgb(0 0 0/.1)}
+.panel p{margin:0}
+.panel p+p{margin-top:6px}
 .red{color:var(--red)}
 table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
 th{font-weight:500;color:var(--muted)}
 td{vertical-align:top}
-td>b{position:relative;display:grid;place-items:center;border-radius:50%;font-weight:400}
-td.hol>b{font-weight:600}
+td b{position:relative;display:grid;place-items:center;border-radius:50%;font-weight:400}
+td.hol b{font-weight:600}
 .done{background:var(--done)}
 .today{box-shadow:inset 0 0 0 1.5px var(--today)}
 @media (prefers-reduced-motion:no-preference){
@@ -103,8 +103,8 @@ td.hol>b{font-weight:600}
 
 .month th{padding:0 8px 8px;text-align:left;font-size:13px;line-height:20px}
 .month td{border:1px solid var(--line);height:104px;padding:6px;vertical-align:top;overflow-wrap:break-word}
-.month td>b{width:30px;height:30px;font-size:15px}
-.month td span{display:block;font-size:13px;line-height:1.3;margin:3px 2px 0}
+.month .cell>b{width:30px;height:30px;font-size:15px}
+.month .name{display:block;font-size:13px;line-height:1.3;margin:3px 2px 0}
 .list{list-style:none;margin:20px 0 0;padding:0}
 .list li{display:flex;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
 .list time{flex:0 0 96px;color:var(--muted)}
@@ -119,78 +119,120 @@ td.hol>b{font-weight:600}
 @media (max-width:700px){
   .month th{padding:0 0 6px;text-align:center}
   .month td{height:52px;padding:8px 0;text-align:center}
-  .month td>b{width:34px;height:34px;margin:0 auto}
-  .month td span{display:none}
+  .month .cell>b{width:34px;height:34px}
+  .month .name{display:none}
+}
+
+.main{display:flex;gap:8px}
+.sub{margin:0;color:var(--muted)}
+.luna{width:15px;height:15px;flex:none;stroke:none}
+.shade{fill:#4b4b57}
+.lit{fill:#f4e6b0}
+.luna .shade{stroke:#8a8a96;stroke-width:.8}
+.craters{fill:#000;opacity:.09}
+.month .cell{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:92px}
+.moonpic{position:absolute;top:5px;right:2px}
+.moonpic .luna{display:block;width:20px;height:20px}
+.foot{margin:auto 2px 0;padding-top:4px;color:var(--muted);font-size:12px;line-height:16px}
+.begins{display:block;color:var(--text);font-weight:500}
+.short{display:none}
+.lunar{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:4px;font-size:17px;font-weight:500}
+.lunar p{margin:0}
+.lunar .luna{width:72px;height:72px}
+@media (min-width:701px) and (min-height:640px){.month .cell{min-height:calc((100cqh - 30px)/var(--rows) - 13px)}}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:32px;font-weight:500;font-size:14px;cursor:pointer}
+.switch input{appearance:none;flex:none;position:relative;width:40px;height:24px;margin:0;border-radius:12px;background:var(--muted);cursor:pointer;transition:background .2s}
+.switch input::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:translate .2s}
+.switch input:checked{background:var(--today)}
+.switch input:checked::after{translate:16px 0}
+.switch input:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.panel .switch+.switch{margin-top:4px}
+.panel .hint{margin-top:10px;color:var(--muted);font-size:12px}
+
+/* Phones: main buttons in a bar at the bottom, small tools beside the title, dates as large as the width allows. */
+@media (max-width:700px){
+  main{padding:calc(10px + env(safe-area-inset-top)) 10px calc(72px + env(safe-area-inset-bottom))}
+  .top{flex-wrap:nowrap;gap:8px;margin-bottom:10px}
+  h1{font-size:22px}
+  .month .top{flex-wrap:wrap}
+  .title{display:contents}
+  .month .top h1{margin-right:auto}
+  .sub{order:1;width:100%;margin-top:-6px;font-size:14px}
+  nav{flex:none;gap:6px}
+  .icon{width:36px;height:36px;padding:0}
+  nav>.btn:not(.icon){padding:0 11px}
+  .main{position:fixed;z-index:2;inset:auto 0 0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+  .main .btn,.main .seg{height:48px;border-radius:24px;font-size:15px}
+  .main .seg{flex:1}
+  .main .seg>*{flex:1}
+  .main .seg .arrow{flex:0 0 64px}
+  .main>.btn{padding:0 24px}
+  .main>.btn:only-child{flex:1}
+  .months{gap:6px 9px}
+  .months section>*{--u:round(down,min(100cqw/7,100cqh/9.7),1px)}
+  .months th,.months td{font-size:calc(var(--u)*.6)}
+  .months th{font-size:calc(var(--u)*.52)}
+  .months h2{padding-left:2px;font-size:14px}
+  .month td{height:clamp(54px,8.4dvh,72px)}
+  .month .cell{align-items:center;min-height:0}
+  .month .cell>b{font-size:16px}
+  .moonpic{position:static;margin-top:7px}
+  .moonpic .luna{width:14px;height:14px}
+  .foot{margin:7px 0 0;padding:0;font-size:11px;line-height:12px}
+  .moonpic+.foot{margin-top:4px}
+  .short{display:inline}
+  .long,.begins{display:none}
+  .list li{padding:11px 0;font-size:16px}
+  .now{padding-bottom:0}
+  .percent{font-size:30vw}
+  .left{font-size:clamp(13px,3.9vw,17px)}
+  /* the time fields can be wide (am/pm), so the clock sits between their labels */
+  .times{position:relative;grid-template-columns:1fr 1fr}
+  .times input{height:48px}
+  .clock{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:16px;line-height:19px}
+  .panel{inset:60px 10px auto auto}
 }
 </style>
 </head>
 <body>
 <main id="app"><noscript>This calendar needs JavaScript.</noscript></main>
 
-<!-- hol = public holiday in Maharashtra (includes the national ones), moon = may shift by a day.
-     Sources: DoPT and Maharashtra 2027 holiday lists; Drik Panchang for the rest. -->
-<script type="application/json" id="days">
-[
-{"d":"2027-01-01","n":"New Year's Day"},
-{"d":"2027-01-14","n":"Lohri"},
-{"d":"2027-01-14","n":"Makar Sankranti"},
-{"d":"2027-01-15","n":"Pongal"},
-{"d":"2027-01-26","n":"Republic Day","hol":true},
-{"d":"2027-02-11","n":"Vasant Panchami"},
-{"d":"2027-02-19","n":"Shivaji Maharaj Jayanti","hol":true},
-{"d":"2027-03-06","n":"Maha Shivratri","hol":true},
-{"d":"2027-03-10","n":"Eid al-Fitr","hol":true,"moon":true},
-{"d":"2027-03-21","n":"Holika Dahan"},
-{"d":"2027-03-22","n":"Holi (Dhulivandan)","hol":true},
-{"d":"2027-03-26","n":"Good Friday","hol":true},
-{"d":"2027-03-28","n":"Easter"},
-{"d":"2027-04-07","n":"Gudi Padwa / Ugadi","hol":true},
-{"d":"2027-04-14","n":"Ambedkar Jayanti","hol":true},
-{"d":"2027-04-14","n":"Baisakhi"},
-{"d":"2027-04-15","n":"Ram Navami","hol":true},
-{"d":"2027-04-19","n":"Mahavir Jayanti","hol":true},
-{"d":"2027-04-20","n":"Hanuman Jayanti"},
-{"d":"2027-05-01","n":"Maharashtra Day","hol":true},
-{"d":"2027-05-09","n":"Akshaya Tritiya"},
-{"d":"2027-05-17","n":"Eid al-Adha (Bakrid)","hol":true,"moon":true},
-{"d":"2027-05-20","n":"Buddha Purnima","hol":true},
-{"d":"2027-06-16","n":"Muharram","hol":true,"moon":true},
-{"d":"2027-06-18","n":"Vat Purnima"},
-{"d":"2027-07-05","n":"Rath Yatra"},
-{"d":"2027-07-14","n":"Ashadhi Ekadashi"},
-{"d":"2027-07-18","n":"Guru Purnima"},
-{"d":"2027-08-06","n":"Nag Panchami"},
-{"d":"2027-08-15","n":"Independence Day","hol":true},
-{"d":"2027-08-15","n":"Parsi New Year","hol":true},
-{"d":"2027-08-15","n":"Eid-e-Milad","hol":true,"moon":true},
-{"d":"2027-08-17","n":"Raksha Bandhan"},
-{"d":"2027-08-25","n":"Janmashtami"},
-{"d":"2027-08-26","n":"Dahi Handi"},
-{"d":"2027-08-31","n":"Pola"},
-{"d":"2027-09-04","n":"Ganesh Chaturthi","hol":true},
-{"d":"2027-09-12","n":"Onam"},
-{"d":"2027-09-14","n":"Anant Chaturdashi"},
-{"d":"2027-09-30","n":"Navratri begins"},
-{"d":"2027-10-02","n":"Gandhi Jayanti","hol":true},
-{"d":"2027-10-09","n":"Dussehra","hol":true},
-{"d":"2027-10-14","n":"Kojagiri Purnima"},
-{"d":"2027-10-18","n":"Karwa Chauth"},
-{"d":"2027-10-27","n":"Dhanteras"},
-{"d":"2027-10-28","n":"Narak Chaturdashi"},
-{"d":"2027-10-29","n":"Diwali (Lakshmi Pujan)","hol":true},
-{"d":"2027-10-30","n":"Diwali Padwa (Balipratipada)","hol":true},
-{"d":"2027-10-31","n":"Bhai Dooj (Bhaubeej)"},
-{"d":"2027-11-04","n":"Chhath Puja"},
-{"d":"2027-11-14","n":"Guru Nanak Jayanti","hol":true},
-{"d":"2027-12-25","n":"Christmas","hol":true}
-]
-</script>
+<div class="panel" id="key" popover>
+<p>Green circle: day done</p>
+<p>Outlined circle: today</p>
+<p><span class="red">Red</span>: Sunday or public holiday in Maharashtra. Outside 2027 these are expected, not official</p>
+<p>Dot: festival or holiday</p>
+<p>* Depends on the moon, may be a day off</p>
+</div>
+<div class="panel" id="settings" popover>
+<label class="switch">Moon<input type="checkbox" role="switch" data-show="moon"></label>
+<label class="switch">Tithi and paksha<input type="checkbox" role="switch" data-show="tithi"></label>
+<label class="switch">Marathi month<input type="checkbox" role="switch" data-show="month"></label>
+<label class="switch">Festivals and holidays<input type="checkbox" role="switch" data-show="festivals"></label>
+<p class="hint">Moon, tithi and month show on month pages and in the day view. On small screens, S is Shukla and K is Krushna.</p>
+</div>
+
+<script src="festivals.js"></script>
 <script>
 'use strict';
-const YEAR = 2027;
+const FIRST = 2000, LAST = 2100;
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const WEEK = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const DAYS = JSON.parse(document.getElementById('days').textContent);
+// Same date every year. hol = public holiday in Maharashtra. The moving festivals are in festivals.js.
+const FIXED = [
+  { on: '01-01', n: "New Year's Day" },
+  { on: '01-26', n: 'Republic Day', hol: true },
+  { on: '02-19', n: 'Shivaji Maharaj Jayanti', hol: true },
+  { on: '04-14', n: 'Ambedkar Jayanti', hol: true },
+  { on: '05-01', n: 'Maharashtra Day', hol: true },
+  { on: '08-15', n: 'Independence Day', hol: true },
+  { on: '10-02', n: 'Gandhi Jayanti', hol: true },
+  { on: '12-25', n: 'Christmas', hol: true },
+];
+function festivals(year) {
+  const moving = MOVING.flatMap(({ d, ...x }) => d.split(' ').filter(t => t.startsWith(year)).map(t => ({ ...x, d: `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6)}` })));
+  return [...FIXED.map(x => ({ ...x, d: `${year}-${x.on}` })), ...moving].sort((a, b) => a.d.localeCompare(b.d));
+}
 const app = document.getElementById('app');
 
 // ?date=2027-06-15 and ?time=14:30 preview another moment.
@@ -201,10 +243,73 @@ function getToday() {
   return preview || `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
 }
 let today = getToday();
+const thisYear = () => Math.min(LAST, Math.max(FIRST, +today.slice(0, 4)));
+
+// The year on screen, its number of days and its festivals; show() sets them from the address.
+let YEAR, TOTAL, DAYS;
 
 const iso = (m, d) => `${YEAR}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 const weekday = (m, d) => new Date(Date.UTC(YEAR, m - 1, d)).getUTCDay();
 const label = x => x.n + (x.moon ? ' *' : '');
+
+// What to show, from the settings panel.
+const SHOW = { moon: false, tithi: false, month: false, festivals: true };
+try { // storage can be blocked; the defaults still work
+  const saved = JSON.parse(localStorage.getItem('calendar-show')) || {};
+  for (const k in SHOW) if (typeof saved[k] === 'boolean') SHOW[k] = saved[k];
+} catch {}
+
+// Marathi calendar. Its data loads only when something needs it.
+const MARATHI = ['Chaitra', 'Vaishakh', 'Jyeshtha', 'Ashadh', 'Shravan', 'Bhadrapad', 'Ashwin', 'Kartik', 'Margashirsha', 'Paush', 'Magh', 'Phalgun'];
+let monthStarts;
+const marathi = () => monthStarts && (SHOW.moon || SHOW.tithi || SHOW.month);
+function loadMarathi() {
+  if (monthStarts || !(SHOW.moon || SHOW.tithi || SHOW.month) || document.getElementById('tithi-data')) return;
+  const script = document.createElement('script');
+  script.id = 'tithi-data';
+  script.src = 'tithi.js';
+  script.onload = () => {
+    monthStarts = MARATHI_MONTHS.split(' ').map(x => ({ d: `${x.slice(0, 4)}-${x.slice(4, 6)}-${x.slice(6, 8)}`, name: (x.endsWith('+') ? 'Adhik ' : '') + MARATHI[parseInt(x.slice(9)) - 1] }));
+    show();
+  };
+  script.onerror = () => script.remove(); // the next switch tries again
+  document.body.append(script);
+}
+function tithiOf(date) {
+  const letter = TITHI[date.slice(0, 4)]?.[Math.round((Date.parse(date) - Date.parse(date.slice(0, 4))) / 864e5)];
+  if (!letter) return null; // outside 2000 to 2100
+  const code = letter.charCodeAt(0), n = code > 90 ? code - 70 : code - 64;
+  const month = monthStarts.findLast(x => x.d <= date);
+  return { n, count: n > 15 ? n - 15 : n, paksha: n > 15 ? 'Krushna' : 'Shukla', full: { 15: 'Purnima', 30: 'Amavasya' }[n], get text() { return this.full || `${this.paksha} ${this.count}`; }, month: month.name, first: month.d === date };
+}
+// The lit part grows from the right until Purnima (n = 15), then shrinks towards the left.
+function moon(n, detail = '') {
+  const k = Math.cos(n * Math.PI / 15), waxing = n <= 15;
+  const lit = `M0-10A10 10 0 0 ${waxing ? 1 : 0} 0 10A${Math.abs(k * 10).toFixed(2)} 10 0 0 ${(k > 0) === waxing ? 0 : 1} 0-10z`;
+  return `<svg class="luna" viewBox="-10.5 -10.5 21 21" aria-hidden="true"><circle r="10" class="shade"/><path d="${lit}" class="lit"/>${detail}</svg>`;
+}
+const CRATERS = '<g class="craters"><circle cx="-3.5" cy="-3" r="2.6"/><circle cx="2.6" cy="-4.6" r="1.5"/><circle cx="3.6" cy="1.6" r="2.1"/><circle cx="-2" cy="4.6" r="1.7"/><circle cx="-6.4" cy="1.8" r="1.1"/><circle cx="1.4" cy="7" r="1"/></g>';
+function moonCell(t) {
+  return t && SHOW.moon ? `<span class="moonpic" title="${t.text}">${moon(t.n)}</span>` : '';
+}
+function tithiCell(t) {
+  if (!t) return '';
+  const begins = SHOW.month && t.first ? `<span class="begins">${t.month} begins</span>` : '';
+  const tithi = SHOW.tithi ? `<span class="tithi"><span class="long">${t.text}</span><span class="short" aria-hidden="true">${t.paksha[0]} ${t.count}</span></span>` : '';
+  return begins || tithi ? `<div class="foot">${begins}${tithi}</div>` : '';
+}
+function marathiTitle(m) {
+  if (!marathi() || !SHOW.month) return '';
+  const last = new Date(Date.UTC(YEAR, m, 0)).getUTCDate(), names = new Set();
+  for (let d = 1; d <= last; d++) names.add(tithiOf(iso(m, d)).month);
+  return `<p class="sub">${[...names].join(' – ')}</p>`;
+}
+function marathiToday() {
+  const t = marathi() && tithiOf(today);
+  if (!t) return '';
+  const text = [SHOW.month && t.month, SHOW.tithi && `${t.paksha} Paksha ${t.full || t.count}`].filter(Boolean).join(' · ');
+  return `<div class="lunar">${SHOW.moon ? moon(t.n, CRATERS) : ''}${text ? `<p>${text}</p>` : ''}</div>`;
+}
 
 // A month as a table; `names` prints festival names in the cells, otherwise they are for screen readers only.
 function table(m, names) {
@@ -214,6 +319,7 @@ function table(m, names) {
     const date = iso(m, d);
     const on = DAYS.filter(x => x.d === date);
     const hol = on.some(x => x.hol);
+    const t = names && marathi() && tithiOf(date);
     const cls = [
       (hol || weekday(m, d) === 0) && 'red',
       on.length && 'dot',
@@ -221,9 +327,9 @@ function table(m, names) {
       date === today && 'today',
     ].filter(Boolean).join(' ');
     const text = names
-      ? on.map(x => `<span class="${x.hol ? 'red' : ''}">${label(x)}</span>`).join('')
+      ? on.map(x => `<span class="name${x.hol ? ' red' : ''}">${label(x)}</span>`).join('')
       : on.length ? `<span class="sr">${on.map(label).join(', ')}</span>` : '';
-    cells.push(`<td class="${hol ? 'hol' : ''}"${date === today ? ' aria-current="date"' : ''}><b class="${cls}"${date < today ? ` style="--p:${(daysBefore(date) / TOTAL).toFixed(3)}"` : ''}>${d}</b>${text}</td>`);
+    cells.push(`<td class="${hol ? 'hol' : ''}"${date === today ? ' aria-current="date"' : ''}>${names ? '<div class="cell">' : ''}<b class="${cls}"${date < today ? ` style="--p:${(daysBefore(date) / TOTAL).toFixed(3)}"` : ''}>${d}</b>${text}${names ? `${moonCell(t)}${tithiCell(t)}</div>` : ''}</td>`);
   }
   while (cells.length % 7) cells.push('<td></td>');
   const rows = [];
@@ -232,7 +338,6 @@ function table(m, names) {
   return `<table style="--rows:${rows.length}"><thead><tr>${head}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
 }
 
-const TOTAL = (Date.UTC(YEAR + 1, 0, 1) - Date.UTC(YEAR, 0, 1)) / 864e5;
 function daysBefore(date) {
   return Math.min(TOTAL, Math.max(0, (Date.parse(date) - Date.UTC(YEAR, 0, 1)) / 864e5));
 }
@@ -250,13 +355,28 @@ const FULL = document.fullscreenEnabled
   ? `<button class="btn icon" id="full" aria-label="Full screen" title="Full screen (F)">${ICON('M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10')}</button>` : '';
 const isDark = () => document.documentElement.dataset.theme === 'dark';
 const THEME = () => `<button class="btn icon" id="theme" aria-label="Dark mode" aria-pressed="${isDark()}" title="Light or dark">${ICON('M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z', 'moon')}${ICON('M10.8 8a2.8 2.8 0 1 1-5.6 0 2.8 2.8 0 0 1 5.6 0zM8 1v1.2M8 13.8V15M1 8h1.2M13.8 8H15M3.05 3.05l.85.85M12.1 12.1l.85.85M3.05 12.95l.85-.85M12.1 3.9l.85-.85', 'sun')}</button>`;
+const GEAR = `<button class="btn icon" popovertarget="settings" aria-label="Settings" title="Settings">${ICON('M2 5h6M12 5h2M2 11h2M8 11h6M10 3.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM6 9.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z')}</button>`;
 const TODAY = '<a class="btn" href="#day">Today</a>';
 const INFO = `<button class="btn icon" popovertarget="key" aria-label="What the colours mean">${ICON('M8 7.5v4M8 4.6v.01')}</button>`;
-const KEY = `<div class="key" id="key" popover><p>Green circle: day done</p><p>Outlined circle: today</p><p><span class="red">Red</span>: Sunday or public holiday in Maharashtra</p><p>Dot: festival or holiday</p><p>* Depends on the moon, may shift by a day</p></div>`;
+
+
+// ‹ middle › with the previous and next page; no link past either end.
+function pager(prev, middle, next) {
+  const arrow = (page, d) => page
+    ? `<a class="arrow" href="${page[0]}" aria-label="${page[1]}" title="${page[1]}">${ICON(d)}</a>`
+    : `<span class="arrow off">${ICON(d)}</span>`;
+  return `<span class="seg">${arrow(prev, 'M10 3 5 8l5 5')}${middle}${arrow(next, 'M6 3l5 5-5 5')}</span>`;
+}
+const yearAt = y => y >= FIRST && y <= LAST && [`#${y}`, String(y)];
+function monthAt(m) {
+  const y = YEAR + Math.floor((m - 1) / 12), i = (m + 11) % 12;
+  return y >= FIRST && y <= LAST && [`#${y}-${i + 1}`, `${MONTHS[i]} ${y}`];
+}
 
 function yearPage() {
-  return `${yearBar()}<header class="top"><h1 tabindex="-1">${YEAR}</h1><nav aria-label="Calendar">${TODAY}<a class="btn" href="/lab/">Lab</a>${THEME()}${FULL}${INFO}</nav></header>
-<div class="months">${MONTHS.map((name, i) => `<section><h2><a href="#${i + 1}">${name}</a></h2>${table(i + 1, false)}</section>`).join('')}</div>${KEY}`;
+  const years = Array.from({ length: LAST - FIRST + 1 }, (_, i) => `<option${FIRST + i === YEAR ? ' selected' : ''}>${FIRST + i}</option>`).join('');
+  return `${yearBar()}<header class="top"><h1 tabindex="-1">${YEAR}</h1><nav aria-label="Calendar"><span class="main">${pager(yearAt(YEAR - 1), `<label class="pick">Years<select id="year" aria-label="Go to year">${years}</select></label>`, yearAt(YEAR + 1))}${TODAY}</span><a class="btn" href="/lab/">Lab</a>${THEME()}${FULL}${GEAR}${INFO}</nav></header>
+<div class="months">${MONTHS.map((name, i) => `<section><h2><a href="#${YEAR}-${i + 1}">${name}</a></h2>${table(i + 1, false)}</section>`).join('')}</div>`;
 }
 
 function monthPage(m) {
@@ -264,12 +384,8 @@ function monthPage(m) {
     const d = +x.d.slice(8);
     return `<li><time datetime="${x.d}">${WEEK[weekday(m, d)].slice(0, 3)} ${d} ${MONTHS[m - 1].slice(0, 3)}</time><span class="${x.hol ? 'red' : ''}">${label(x)}</span></li>`;
   }).join('');
-  const arrow = (to, d) => to < 1 || to > 12
-    ? `<span class="arrow off">${ICON(d)}</span>`
-    : `<a class="arrow" href="#${to}" aria-label="${MONTHS[to - 1]}" title="${MONTHS[to - 1]}">${ICON(d)}</a>`;
-  return `${yearBar()}<header class="top"><h1 tabindex="-1">${MONTHS[m - 1]} ${YEAR}</h1><nav aria-label="Calendar">
-<span class="seg">${arrow(m - 1, 'M10 3 5 8l5 5')}<a href="#">Year</a>${arrow(m + 1, 'M6 3l5 5-5 5')}</span>${TODAY}${THEME()}${FULL}${INFO}</nav></header>
-<div class="grid">${table(m, true)}</div>${list ? `<ul class="list">${list}</ul>` : ''}${KEY}`;
+  return `${yearBar()}<header class="top"><div class="title"><h1 tabindex="-1">${MONTHS[m - 1]} ${YEAR}</h1>${marathiTitle(m)}</div><nav aria-label="Calendar"><span class="main">${pager(monthAt(m - 1), `<a href="#${YEAR}">Year</a>`, monthAt(m + 1))}${TODAY}</span>${THEME()}${FULL}${GEAR}${INFO}</nav></header>
+<div class="grid">${table(m, true)}</div>${list ? `<ul class="list">${list}</ul>` : ''}`;
 }
 
 // Seconds of the waking day done and in total. Sleep can be after midnight. While asleep, the first
@@ -308,8 +424,8 @@ function dayPage() {
   const { clock, percent, text } = dayNow();
   const [whole, decimals] = percent.split('.');
   const name = WEEK[new Date(today).getUTCDay()];
-  return `<header class="top"><h1 tabindex="-1">${name}, ${d} ${MONTHS[m - 1]}</h1><nav aria-label="Calendar"><a class="btn" href="#">Year</a>${THEME()}${FULL}</nav></header>
-<div class="now"><p class="percent"><span id="whole">${whole}</span><small id="decimals">.${decimals}%</small></p><p class="left" id="left">${text}</p>${bar('daybar', 'Day progress', percent, `${percent}% done`)}
+  return `<header class="top"><h1 tabindex="-1">${name}, ${d} ${MONTHS[m - 1]}</h1><nav aria-label="Calendar"><span class="main"><a class="btn" href="#">Year</a></span>${THEME()}${FULL}${GEAR}</nav></header>
+<div class="now">${marathiToday()}<p class="percent"><span id="whole">${whole}</span><small id="decimals">.${decimals}%</small></p><p class="left" id="left">${text}</p>${bar('daybar', 'Day progress', percent, `${percent}% done`)}
 <div class="times"><label>Wake up<input type="time" id="wake" value="${times.wake}" required></label><p class="clock" id="clock">${clock}</p><label>Sleep<input type="time" id="sleep" value="${times.sleep}" required></label></div></div>`;
 }
 
@@ -329,13 +445,35 @@ function updateDay() {
   el.querySelector('.tip').textContent = `${percent}% done`;
 }
 
-const month = () => /^#([1-9]|1[0-2])$/.test(location.hash) ? +location.hash.slice(1) : 0;
+// #2031 is a year, #2031-8 a month, #day today; anything else is the current year.
+function route() {
+  const [, y, m] = /^#(2\d{3})(?:-([1-9]|1[0-2]))?$/.exec(location.hash) || [];
+  return y >= FIRST && y <= LAST ? { y: +y, m: +m || 0 } : { y: thisYear(), m: 0 };
+}
 function show() {
-  const m = month(), day = location.hash === '#day';
+  const { y, m } = route(), day = location.hash === '#day';
+  YEAR = y;
+  TOTAL = (Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1)) / 864e5;
+  DAYS = SHOW.festivals ? festivals(y) : [];
   document.body.className = day ? 'day' : m ? 'month' : 'year';
   app.innerHTML = day ? dayPage() : m ? monthPage(m) : yearPage();
   document.title = day ? 'Today' : m ? `${MONTHS[m - 1]} ${YEAR}` : `Calendar ${YEAR}`;
 }
+
+// Next or previous month or year, from the arrow keys or a swipe.
+function turn(step) {
+  const { y, m } = route();
+  const to = location.hash !== '#day' && (m ? monthAt(m + step) : yearAt(y + step));
+  if (to) location.hash = to[0];
+}
+let touch = null;
+app.addEventListener('touchstart', e => { touch = e.touches.length === 1 && visualViewport.scale === 1 ? e.touches[0] : null; }, { passive: true });
+app.addEventListener('touchend', e => {
+  if (!touch) return;
+  const x = e.changedTouches[0].clientX - touch.clientX, y = e.changedTouches[0].clientY - touch.clientY;
+  touch = null;
+  if (Math.abs(x) > 60 && Math.abs(x) > 2 * Math.abs(y)) turn(x < 0 ? 1 : -1);
+}, { passive: true });
 
 function toggleFull() {
   if (document.fullscreenElement) document.exitFullscreen();
@@ -363,12 +501,21 @@ app.addEventListener('input', e => {
   try { localStorage.setItem('calendar-times', JSON.stringify(times)); } catch {}
   updateDay();
 });
+for (const input of document.querySelectorAll('[data-show]')) {
+  input.checked = SHOW[input.dataset.show];
+  input.addEventListener('change', () => {
+    SHOW[input.dataset.show] = input.checked;
+    try { localStorage.setItem('calendar-show', JSON.stringify(SHOW)); } catch {}
+    loadMarathi();
+    show();
+  });
+}
+app.addEventListener('change', e => { if (e.target.id === 'year') location.hash = e.target.value; });
 addEventListener('keydown', e => {
-  if (e.target.matches('input') || e.ctrlKey || e.metaKey || e.altKey) return;
-  const m = month();
-  if (e.key.toLowerCase() === 'f') toggleFull();
-  else if (m > 1 && e.key === 'ArrowLeft') location.hash = m - 1;
-  else if (m && m < 12 && e.key === 'ArrowRight') location.hash = m + 1;
+  if (e.target.matches('input, select') || e.ctrlKey || e.metaKey || e.altKey) return;
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (step) turn(step);
+  else if (e.key.toLowerCase() === 'f') toggleFull();
 });
 addEventListener('hashchange', () => { show(); scrollTo(0, 0); app.querySelector('h1').focus({ preventScroll: true }); });
 function tick() {
@@ -379,6 +526,7 @@ document.documentElement.classList.add('intro'); // the days fill in once, on op
 setTimeout(() => document.documentElement.classList.remove('intro'), 1200);
 show();
 tick();
+loadMarathi();
 </script>
 </body>
 </html>
