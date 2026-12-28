@@ -73,8 +73,8 @@ svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;strok
 table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
 th{font-weight:500;color:var(--muted)}
 td{vertical-align:top}
-td b{position:relative;display:grid;place-items:center;border-radius:50%;font-weight:400}
-td.hol b{font-weight:600}
+td a{position:relative;display:grid;text-decoration:none;place-items:center;border-radius:50%;font-weight:400}
+td.hol a{font-weight:600}
 .done{background:var(--done)}
 .today{box-shadow:inset 0 0 0 1.5px var(--today)}
 @media (prefers-reduced-motion:no-preference){
@@ -95,15 +95,21 @@ td.hol b{font-weight:600}
 .months h2{font-size:calc(var(--u)*.68);line-height:calc(var(--u)*1.4);font-weight:600;margin:0;padding-left:calc((100cqw/7 - var(--u))/2 + var(--u)*.2)}
 .months h2 a{text-decoration:none}
 .months h2 a::after{content:'';position:absolute;inset:0}
-.months section:hover h2 a{text-decoration:underline}
+@media (min-width:701px){
+  .months td>a{z-index:1} /* above the month link; on phones the whole month stays one big target */
+  .months td>a:hover{box-shadow:inset 0 0 0 1.5px var(--muted)}
+  .month td:has(a):hover{background:var(--soft)}
+}
+.month td:has(a){cursor:pointer}
+.months section:has(h2 a:hover) h2 a{text-decoration:underline}
 .months th,.months td{padding:0;text-align:center;height:round(calc(var(--u)*1.2),1px);font-size:calc(var(--u)*.54);line-height:1}
 .months th{height:var(--u);font-size:calc(var(--u)*.44)}
-.months td>b{width:var(--u);height:var(--u);margin:0 auto}
+.months td>a{width:var(--u);height:var(--u);margin:0 auto}
 @media (orientation:portrait){.months{grid-template:repeat(4,minmax(0,1fr))/repeat(3,minmax(0,1fr))}}
 
 .month th{padding:0 8px 8px;text-align:left;font-size:13px;line-height:20px}
 .month td{border:1px solid var(--line);height:104px;padding:6px;vertical-align:top;overflow-wrap:break-word}
-.month .cell>b{width:30px;height:30px;font-size:15px}
+.month .cell>a{width:30px;height:30px;font-size:15px}
 .month .name{display:block;font-size:13px;line-height:1.3;margin:3px 2px 0}
 .list{list-style:none;margin:20px 0 0;padding:0}
 .list li{display:flex;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
@@ -119,7 +125,7 @@ td.hol b{font-weight:600}
 @media (max-width:700px){
   .month th{padding:0 0 6px;text-align:center}
   .month td{height:52px;padding:8px 0;text-align:center}
-  .month .cell>b{width:34px;height:34px}
+  .month .cell>a{width:34px;height:34px}
   .month .name{display:none}
 }
 
@@ -131,15 +137,29 @@ td.hol b{font-weight:600}
 .luna .shade{stroke:#8a8a96;stroke-width:.8}
 .craters{fill:#000;opacity:.09}
 .month .cell{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:92px}
-.moonpic{position:absolute;top:5px;right:2px}
-.moonpic .luna{display:block;width:20px;height:20px}
 .foot{margin:auto 2px 0;padding-top:4px;color:var(--muted);font-size:12px;line-height:16px}
 .begins{display:block;color:var(--text);font-weight:500}
+.tithi{display:flex;align-items:center;gap:6px}
 .short{display:none}
-.lunar{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:4px;font-size:17px;font-weight:500}
-.lunar p{margin:0}
-.lunar .luna{width:72px;height:72px}
+.lunar{display:flex;align-items:center;gap:8px}
+.lunar .luna{width:20px;height:20px}
+.on{margin:0;text-align:center;font-size:18px;font-weight:500}
+.nth{margin:0}
 @media (min-width:701px) and (min-height:640px){.month .cell{min-height:calc((100cqh - 30px)/var(--rows) - 13px)}}
+.made{border-top:1px solid var(--line);padding-top:10px;color:var(--muted)}
+.panel .made{margin-top:12px}
+.sky{position:fixed;z-index:-1;inset:0;background:linear-gradient(var(--top),var(--bg) 82%)}
+.air{position:absolute;inset:0 0 18%;overflow:hidden;border-bottom:1px solid var(--line)}
+.arc{position:absolute;inset:0;width:100%;height:100%}
+.arc path{stroke:var(--text);stroke-width:1;stroke-dasharray:1 7;opacity:.35;vector-effect:non-scaling-stroke}
+.sunball,.nightmoon{position:absolute;width:clamp(84px,17vmin,170px);aspect-ratio:1;border-radius:50%;translate:-50% -50%}
+.sunball{background:radial-gradient(circle at 50% 45%,#fff6d8,#ffd977 62%,#ffc45c);box-shadow:0 0 9vmin 3vmin #ffd97799}
+.nightmoon{width:clamp(50px,11vmin,110px);opacity:0}
+.nightmoon .luna{width:100%;height:100%}
+.sunball[hidden],.moonup .arc{display:none}
+.horizon{position:absolute;inset:82% 0 auto;display:flex;justify-content:space-between;margin:0;padding:10px clamp(14px,3vmin,44px);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.skyon .now{padding-bottom:18vh}
+.skyon .panel{background:var(--bg)}
 .switch{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:32px;font-weight:500;font-size:14px;cursor:pointer}
 .switch input{appearance:none;flex:none;position:relative;width:40px;height:24px;margin:0;border-radius:12px;background:var(--muted);cursor:pointer;transition:background .2s}
 .switch input::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:translate .2s}
@@ -154,13 +174,12 @@ td.hol b{font-weight:600}
   main{padding:calc(10px + env(safe-area-inset-top)) 10px calc(72px + env(safe-area-inset-bottom))}
   .top{flex-wrap:nowrap;gap:8px;margin-bottom:10px}
   h1{font-size:22px}
-  .month .top{flex-wrap:wrap}
+  .month .top,.day .top{flex-wrap:wrap}
   .title{display:contents}
-  .month .top h1{margin-right:auto}
+  .month .top h1,.day .top h1{margin-right:auto}
   .sub{order:1;width:100%;margin-top:-6px;font-size:14px}
   nav{flex:none;gap:6px}
   .icon{width:36px;height:36px;padding:0}
-  nav>.btn:not(.icon){padding:0 11px}
   .main{position:fixed;z-index:2;inset:auto 0 0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
   .main .btn,.main .seg{height:48px;border-radius:24px;font-size:15px}
   .main .seg{flex:1}
@@ -171,19 +190,20 @@ td.hol b{font-weight:600}
   .months{gap:6px 9px}
   .months section>*{--u:round(down,min(100cqw/7,100cqh/9.7),1px)}
   .months th,.months td{font-size:calc(var(--u)*.6)}
+  .months td>a{pointer-events:none} /* too small for a thumb: the tap goes to the month */
   .months th{font-size:calc(var(--u)*.52)}
   .months h2{padding-left:2px;font-size:14px}
   .month td{height:clamp(54px,8.4dvh,72px)}
   .month .cell{align-items:center;min-height:0}
-  .month .cell>b{font-size:16px}
-  .moonpic{position:static;margin-top:7px}
-  .moonpic .luna{width:14px;height:14px}
-  .foot{margin:7px 0 0;padding:0;font-size:11px;line-height:12px}
-  .moonpic+.foot{margin-top:4px}
+  .month .cell>a{font-size:16px}
+  .foot{margin:8px 0 0;padding:0;font-size:11px;line-height:12px}
+  .tithi{flex-direction:column;gap:4px}
+  .tithi .luna{width:14px;height:14px}
   .short{display:inline}
   .long,.begins{display:none}
   .list li{padding:11px 0;font-size:16px}
-  .now{padding-bottom:0}
+  .now,.skyon .now{padding-bottom:0}
+  .rest{display:none}
   .percent{font-size:30vw}
   .left{font-size:clamp(13px,3.9vw,17px)}
   /* the time fields can be wide (am/pm), so the clock sits between their labels */
@@ -203,13 +223,15 @@ td.hol b{font-weight:600}
 <p><span class="red">Red</span>: Sunday or public holiday in Maharashtra. Outside 2027 these are expected, not official</p>
 <p>Dot: festival or holiday</p>
 <p>* Depends on the moon, may be a day off</p>
+<p class="made">Made with <span class="red" role="img" aria-label="love">♥</span> by <a href="/">Ritesh</a><br><a href="/lab/">More from the Lab</a></p>
 </div>
 <div class="panel" id="settings" popover>
 <label class="switch">Moon<input type="checkbox" role="switch" data-show="moon"></label>
 <label class="switch">Tithi and paksha<input type="checkbox" role="switch" data-show="tithi"></label>
 <label class="switch">Marathi month<input type="checkbox" role="switch" data-show="month"></label>
 <label class="switch">Festivals and holidays<input type="checkbox" role="switch" data-show="festivals"></label>
-<p class="hint">Moon, tithi and month show on month pages and in the day view. On small screens, S is Shukla and K is Krushna.</p>
+<label class="switch">Sun and sky<input type="checkbox" role="switch" data-show="sky"></label>
+<p class="hint">Moon, tithi and month show on month pages and in the day view. Sun and sky colours the day view, with sunrise and sunset for Mumbai. On small screens, S is Shukla and K is Krushna.</p>
 </div>
 
 <script src="festivals.js"></script>
@@ -246,14 +268,14 @@ let today = getToday();
 const thisYear = () => Math.min(LAST, Math.max(FIRST, +today.slice(0, 4)));
 
 // The year on screen, its number of days and its festivals; show() sets them from the address.
-let YEAR, TOTAL, DAYS;
+let YEAR, TOTAL, DAYS, DAY; // DAY is the date of the day view, or empty
 
 const iso = (m, d) => `${YEAR}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 const weekday = (m, d) => new Date(Date.UTC(YEAR, m - 1, d)).getUTCDay();
 const label = x => x.n + (x.moon ? ' *' : '');
 
 // What to show, from the settings panel.
-const SHOW = { moon: false, tithi: false, month: false, festivals: true };
+const SHOW = { moon: false, tithi: false, month: false, festivals: true, sky: false };
 try { // storage can be blocked; the defaults still work
   const saved = JSON.parse(localStorage.getItem('calendar-show')) || {};
   for (const k in SHOW) if (typeof saved[k] === 'boolean') SHOW[k] = saved[k];
@@ -289,14 +311,12 @@ function moon(n, detail = '') {
   return `<svg class="luna" viewBox="-10.5 -10.5 21 21" aria-hidden="true"><circle r="10" class="shade"/><path d="${lit}" class="lit"/>${detail}</svg>`;
 }
 const CRATERS = '<g class="craters"><circle cx="-3.5" cy="-3" r="2.6"/><circle cx="2.6" cy="-4.6" r="1.5"/><circle cx="3.6" cy="1.6" r="2.1"/><circle cx="-2" cy="4.6" r="1.7"/><circle cx="-6.4" cy="1.8" r="1.1"/><circle cx="1.4" cy="7" r="1"/></g>';
-function moonCell(t) {
-  return t && SHOW.moon ? `<span class="moonpic" title="${t.text}">${moon(t.n)}</span>` : '';
-}
 function tithiCell(t) {
   if (!t) return '';
   const begins = SHOW.month && t.first ? `<span class="begins">${t.month} begins</span>` : '';
-  const tithi = SHOW.tithi ? `<span class="tithi"><span class="long">${t.text}</span><span class="short" aria-hidden="true">${t.paksha[0]} ${t.count}</span></span>` : '';
-  return begins || tithi ? `<div class="foot">${begins}${tithi}</div>` : '';
+  const text = SHOW.tithi ? `<span class="long">${t.text}</span><span class="short" aria-hidden="true">${t.paksha[0]} ${t.count}</span>` : '';
+  const row = SHOW.moon || text ? `<span class="tithi" title="${t.text}">${SHOW.moon ? moon(t.n) : ''}${text}</span>` : '';
+  return begins || row ? `<div class="foot">${begins}${row}</div>` : '';
 }
 function marathiTitle(m) {
   if (!marathi() || !SHOW.month) return '';
@@ -304,11 +324,11 @@ function marathiTitle(m) {
   for (let d = 1; d <= last; d++) names.add(tithiOf(iso(m, d)).month);
   return `<p class="sub">${[...names].join(' – ')}</p>`;
 }
-function marathiToday() {
-  const t = marathi() && tithiOf(today);
+function marathiDay() {
+  const t = marathi() && tithiOf(DAY);
   if (!t) return '';
   const text = [SHOW.month && t.month, SHOW.tithi && `${t.paksha} Paksha ${t.full || t.count}`].filter(Boolean).join(' · ');
-  return `<div class="lunar">${SHOW.moon ? moon(t.n, CRATERS) : ''}${text ? `<p>${text}</p>` : ''}</div>`;
+  return `<p class="sub lunar">${SHOW.moon ? moon(t.n) : ''}${text}</p>`;
 }
 
 // A month as a table; `names` prints festival names in the cells, otherwise they are for screen readers only.
@@ -329,7 +349,7 @@ function table(m, names) {
     const text = names
       ? on.map(x => `<span class="name${x.hol ? ' red' : ''}">${label(x)}</span>`).join('')
       : on.length ? `<span class="sr">${on.map(label).join(', ')}</span>` : '';
-    cells.push(`<td class="${hol ? 'hol' : ''}"${date === today ? ' aria-current="date"' : ''}>${names ? '<div class="cell">' : ''}<b class="${cls}"${date < today ? ` style="--p:${(daysBefore(date) / TOTAL).toFixed(3)}"` : ''}>${d}</b>${text}${names ? `${moonCell(t)}${tithiCell(t)}</div>` : ''}</td>`);
+    cells.push(`<td class="${hol ? 'hol' : ''}"${date === today ? ' aria-current="date"' : ''}>${names ? '<div class="cell">' : ''}<a class="${cls}" href="${dayLink(date)}"${names ? '' : ' tabindex="-1"'}${date < today ? ` style="--p:${(daysBefore(date) / TOTAL).toFixed(3)}"` : ''}>${d}</a>${text}${names ? `${tithiCell(t)}</div>` : ''}</td>`);
   }
   while (cells.length % 7) cells.push('<td></td>');
   const rows = [];
@@ -373,9 +393,15 @@ function monthAt(m) {
   return y >= FIRST && y <= LAST && [`#${y}-${i + 1}`, `${MONTHS[i]} ${y}`];
 }
 
+const dayLink = date => (date === today ? '#day' : `#${date.replace(/-0/g, '-')}`);
+function dayAt(step) {
+  const date = new Date(Date.parse(DAY) + step * 864e5).toISOString().slice(0, 10), [y, m, d] = date.split('-').map(Number);
+  return y >= FIRST && y <= LAST && [dayLink(date), `${d} ${MONTHS[m - 1]} ${y}`];
+}
+
 function yearPage() {
   const years = Array.from({ length: LAST - FIRST + 1 }, (_, i) => `<option${FIRST + i === YEAR ? ' selected' : ''}>${FIRST + i}</option>`).join('');
-  return `${yearBar()}<header class="top"><h1 tabindex="-1">${YEAR}</h1><nav aria-label="Calendar"><span class="main">${pager(yearAt(YEAR - 1), `<label class="pick">Years<select id="year" aria-label="Go to year">${years}</select></label>`, yearAt(YEAR + 1))}${TODAY}</span><a class="btn" href="/lab/">Lab</a>${THEME()}${FULL}${GEAR}${INFO}</nav></header>
+  return `${yearBar()}<header class="top"><h1 tabindex="-1">${YEAR}</h1><nav aria-label="Calendar"><span class="main">${pager(yearAt(YEAR - 1), `<label class="pick">Years<select id="year" aria-label="Go to year">${years}</select></label>`, yearAt(YEAR + 1))}${TODAY}</span>${THEME()}${FULL}${GEAR}${INFO}</nav></header>
 <div class="months">${MONTHS.map((name, i) => `<section><h2><a href="#${YEAR}-${i + 1}">${name}</a></h2>${table(i + 1, false)}</section>`).join('')}</div>`;
 }
 
@@ -407,34 +433,104 @@ try { // storage can be blocked; the defaults still work
   for (const k in times) if (isTime(saved[k])) times[k] = saved[k];
 } catch {}
 
+const clockText = (now, secs) => `${Math.floor(now / 3600) % 12 || 12}:${two(Math.floor(now / 60) % 60)}${secs ? `:${two(now % 60)}` : ''} ${now < 43200 ? 'am' : 'pm'}`;
+
+// Sunrise and sunset in Mumbai, in seconds of the day (NOAA's short formula, good to about a minute).
+function sunTimes(date) {
+  const rad = Math.PI / 180, lat = 19.076 * rad, lon = 72.8777;
+  const g = 2 * Math.PI / 365 * ((Date.parse(date) - Date.parse(date.slice(0, 4))) / 864e5);
+  const equation = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  const tilt = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  const half = Math.acos(Math.cos(90.833 * rad) / (Math.cos(lat) * Math.cos(tilt)) - Math.tan(lat) * Math.tan(tilt)) / rad;
+  const at = angle => Math.round((720 - 4 * (lon + angle) - equation + 330) * 60);
+  return { rise: at(half), set: at(-half) };
+}
+
+// Sky colours, top and bottom, by minutes from sunrise (first half) and sunset (second half).
+const DAWN = [[-85, '#0b1026', '#1b2347'], [-42, '#2f2f5e', '#4a3560'], [-34, '#cfb6cf', '#eeb09c'], [-5, '#e3c3cf', '#fbc6a4'], [35, '#f8e2c6', '#fde0ae'], [150, '#dcecf9', '#fdf3dd'], [300, '#d3e8fb', '#f1f8fe']];
+const DUSK = [[-240, '#d3e8fb', '#f1f8fe'], [-110, '#dbe9f6', '#fdebc8'], [-30, '#f9d3a8', '#f8b683'], [5, '#e0a5b5', '#f6a58c'], [34, '#cda4c8', '#e59a9c'], [42, '#3a2f62', '#533660'], [90, '#0b1026', '#1b2347']];
+function skyAt(now, { rise, set }) {
+  const dawn = now < (rise + set) / 2, stops = dawn ? DAWN : DUSK, m = (now - (dawn ? rise : set)) / 60;
+  const i = Math.max(1, stops.findIndex(([at]) => at >= m)), end = m > stops.at(-1)[0];
+  const [a, b] = end ? [stops.at(-1), stops.at(-1)] : [stops[i - 1], stops[i]];
+  const k = end ? 0 : Math.min(1, Math.max(0, (m - a[0]) / (b[0] - a[0])));
+  const mix = n => '#' + [1, 3, 5].map(j => Math.round(parseInt(a[n].slice(j, j + 2), 16) * (1 - k) + parseInt(b[n].slice(j, j + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+  return { top: mix(1), bottom: mix(2), night: dawn ? m < -38.2 : m > 38.2 };
+}
+
+function skyPage() {
+  if (!SHOW.sky) return '';
+  const { rise, set } = sunTimes(DAY), t = marathi() && SHOW.moon && tithiOf(DAY);
+  const arc = Array.from({ length: 41 }, (_, i) => `${8 + 84 * i / 40} ${100 - 82 * Math.sin(Math.PI * i / 40)}`).join('L');
+  return `<div class="sky"><div class="air"><svg class="arc" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${arc}"/></svg><span class="sunball"></span>${t ? `<span class="nightmoon">${moon(t.n, CRATERS)}</span>` : ''}</div>
+<p class="horizon"><span>Sunrise ${clockText(rise)}</span><span>Sunset ${clockText(set)}</span></p></div>`;
+}
+function paintSky(now) {
+  const style = document.body.style;
+  if (!SHOW.sky || !DAY) { document.body.removeAttribute('style'); return; }
+  const sun = sunTimes(DAY), sky = skyAt(now, sun);
+  const vars = sky.night
+    ? { '--text': '#fff', '--red': '#f29a92', '--today': '#5cc486', '--muted': '#e6e6f0', '--line': '#ffffff3d', '--soft': '#ffffff1f' }
+    : { '--text': '#111113', '--red': '#8f2323', '--today': '#1f7a3a', '--muted': '#222228', '--line': '#1111132e', '--soft': '#ffffff59' };
+  for (const k in vars) style.setProperty(k, vars[k]);
+  style.setProperty('--top', sky.top);
+  style.setProperty('--bg', sky.bottom);
+  style.colorScheme = sky.night ? 'dark' : 'light';
+  // 0 is rising and 1 is setting; a little beyond both, so the disc sinks behind the horizon.
+  const up = (now - sun.rise) / (sun.set - sun.rise), night = ((now - sun.set + 86400) % 86400) / (86400 - sun.set + sun.rise);
+  const ball = document.querySelector('.sunball'), nightMoon = document.querySelector('.nightmoon');
+  ball.hidden = up < -0.06 || up > 1.06;
+  ball.style.left = `${8 + 84 * up}%`;
+  ball.style.top = `${100 - 82 * Math.sin(Math.PI * up)}%`;
+  if (nightMoon) { // stays high, above the numbers, and fades in and out
+    nightMoon.style.left = `${10 + 80 * night}%`;
+    nightMoon.style.top = `${28 - 11 * Math.sin(Math.PI * night)}%`;
+    nightMoon.style.opacity = up < 0 || up > 1 ? Math.min(0.95, night * 14, (1 - night) * 14) : 0;
+  }
+  document.body.classList.toggle('moonup', up < 0 || up > 1);
+}
+
 function dayNow() {
   const n = new Date(), t = params.get('time');
   const now = isTime(t) ? seconds(t) : n.getHours() * 3600 + n.getMinutes() * 60 + n.getSeconds();
   const { done, total } = dayProgress(now, seconds(times.wake), seconds(times.sleep));
-  const h = Math.floor(now / 3600);
   return {
-    clock: `${h % 12 || 12}:${two(Math.floor(now / 60) % 60)}:${two(now % 60)} ${h < 12 ? 'am' : 'pm'}`,
+    now,
+    clock: clockText(now, true),
     percent: (Math.floor(done * 10000 / total) / 100).toFixed(2),
     text: done === 0 ? 'Day not started' : done === total ? 'Day done' : `${span(done)} done · ${span(total - done)} left`,
   };
 }
 
 function dayPage() {
-  const [, m, d] = today.split('-').map(Number);
+  const [y, m, d] = DAY.split('-').map(Number), short = (w) => `${w.slice(0, 3)}<span class="rest">${w.slice(3)}</span>`;
+  const isToday = DAY === today, name = short(WEEK[new Date(DAY).getUTCDay()]);
+  const title = today.startsWith(y) ? `${name}, ${d} ${MONTHS[m - 1]}` : `${name}, ${d} ${short(MONTHS[m - 1])} ${y}`;
+  const on = DAYS.filter(x => x.d === DAY).map(x => `<span class="${x.hol ? 'red' : ''}">${label(x)}</span>`).join(' · ');
+  return `<header class="top"><div class="title"><h1 tabindex="-1">${title}</h1>${marathiDay()}</div><nav aria-label="Calendar"><span class="main">${pager(dayAt(-1), `<a href="#${y}-${m}">Month</a>`, dayAt(1))}${isToday ? '' : TODAY}</span>${SHOW.sky ? '' : THEME()}${FULL}${GEAR}${INFO}</nav></header>
+${skyPage()}<div class="now">${on ? `<p class="on">${on}</p>` : ''}${isToday ? todayBody() : otherBody()}</div>`;
+}
+function todayBody() {
   const { clock, percent, text } = dayNow();
   const [whole, decimals] = percent.split('.');
-  const name = WEEK[new Date(today).getUTCDay()];
-  return `<header class="top"><h1 tabindex="-1">${name}, ${d} ${MONTHS[m - 1]}</h1><nav aria-label="Calendar"><span class="main"><a class="btn" href="#">Year</a></span>${THEME()}${FULL}${GEAR}</nav></header>
-<div class="now">${marathiToday()}<p class="percent"><span id="whole">${whole}</span><small id="decimals">.${decimals}%</small></p><p class="left" id="left">${text}</p>${bar('daybar', 'Day progress', percent, `${percent}% done`)}
-<div class="times"><label>Wake up<input type="time" id="wake" value="${times.wake}" required></label><p class="clock" id="clock">${clock}</p><label>Sleep<input type="time" id="sleep" value="${times.sleep}" required></label></div></div>`;
+  return `<p class="percent"><span id="whole">${whole}</span><small id="decimals">.${decimals}%</small></p><p class="left" id="left">${text}</p>${bar('daybar', 'Day progress', percent, `${percent}% done`)}
+<div class="times"><label>Wake up<input type="time" id="wake" value="${times.wake}" required></label><p class="clock" id="clock">${clock}</p><label>Sleep<input type="time" id="sleep" value="${times.sleep}" required></label></div>`;
+}
+function otherBody() {
+  const away = Math.round((Date.parse(DAY) - Date.parse(today)) / 864e5), n = Math.abs(away);
+  const nth = Math.round((Date.parse(DAY) - Date.UTC(YEAR, 0, 1)) / 864e5) + 1;
+  return `<p class="percent">${n}</p><p class="left">${n === 1 ? 'day' : 'days'} ${away > 0 ? 'to go' : 'ago'}</p>${bar('datebar', 'Place in the year', Math.round(nth / TOTAL * 100), `Day ${nth} of ${TOTAL}`)}
+<p class="left nth">Day ${nth} of ${TOTAL}</p>`;
 }
 
 // Refreshes the numbers only, so the time fields keep their focus.
 function updateDay() {
-  const el = document.getElementById('daybar');
-  if (!el) return;
-  const { clock, percent, text } = dayNow();
+  if (!DAY) return;
+  const { now, clock, percent, text } = dayNow();
   const [whole, decimals] = percent.split('.');
+  paintSky(now);
+  const el = document.getElementById('daybar');
+  if (!el) return; // another day: nothing ticks
   document.getElementById('clock').textContent = clock;
   document.getElementById('whole').textContent = whole;
   document.getElementById('decimals').textContent = `.${decimals}%`;
@@ -445,25 +541,30 @@ function updateDay() {
   el.querySelector('.tip').textContent = `${percent}% done`;
 }
 
-// #2031 is a year, #2031-8 a month, #day today; anything else is the current year.
+// #2031 is a year, #2031-8 a month, #2031-8-15 a day, #day today; anything else is the current year.
 function route() {
-  const [, y, m] = /^#(2\d{3})(?:-([1-9]|1[0-2]))?$/.exec(location.hash) || [];
-  return y >= FIRST && y <= LAST ? { y: +y, m: +m || 0 } : { y: thisYear(), m: 0 };
+  if (location.hash === '#day') return { y: thisYear(), m: 0, date: today };
+  const [, y, m, d] = /^#(2\d{3})(?:-([1-9]|1[0-2])(?:-([1-9]|[12]\d|3[01]))?)?$/.exec(location.hash) || [];
+  if (!(y >= FIRST && y <= LAST)) return { y: thisYear(), m: 0, date: '' };
+  const real = d && d <= new Date(Date.UTC(y, m, 0)).getUTCDate();
+  return { y: +y, m: +m || 0, date: real ? `${y}-${two(m)}-${two(d)}` : '' };
 }
 function show() {
-  const { y, m } = route(), day = location.hash === '#day';
+  const { y, m, date } = route();
   YEAR = y;
+  DAY = date;
   TOTAL = (Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1)) / 864e5;
   DAYS = SHOW.festivals ? festivals(y) : [];
-  document.body.className = day ? 'day' : m ? 'month' : 'year';
-  app.innerHTML = day ? dayPage() : m ? monthPage(m) : yearPage();
-  document.title = day ? 'Today' : m ? `${MONTHS[m - 1]} ${YEAR}` : `Calendar ${YEAR}`;
+  document.body.className = DAY ? `day${SHOW.sky ? ' skyon' : ''}` : m ? 'month' : 'year';
+  app.innerHTML = DAY ? dayPage() : m ? monthPage(m) : yearPage();
+  paintSky(dayNow().now);
+  document.title = DAY ? app.querySelector('h1').textContent : m ? `${MONTHS[m - 1]} ${YEAR}` : `Calendar ${YEAR}`;
 }
 
 // Next or previous month or year, from the arrow keys or a swipe.
 function turn(step) {
   const { y, m } = route();
-  const to = location.hash !== '#day' && (m ? monthAt(m + step) : yearAt(y + step));
+  const to = DAY ? dayAt(step) : m ? monthAt(m + step) : yearAt(y + step);
   if (to) location.hash = to[0];
 }
 let touch = null;
@@ -494,6 +595,7 @@ app.addEventListener('click', e => {
   const button = e.target.closest('button');
   if (button?.id === 'full') toggleFull();
   if (button?.id === 'theme') toggleTheme(button);
+  if (!e.target.closest('a')) e.target.closest('.month td')?.querySelector('a')?.click(); // anywhere in the date's box
 });
 app.addEventListener('input', e => {
   if (!(e.target.id in times) || !isTime(e.target.value)) return; // half-typed time
