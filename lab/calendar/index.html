@@ -254,6 +254,7 @@ td.hol a{font-weight:600}
 <p><span class="red">Red</span>: Sunday or public holiday in Maharashtra. Outside 2027 these are expected, not official</p>
 <p>Dot: festival or holiday</p>
 <p>* Depends on the moon, may be a day off</p>
+<p id="onepercent"></p>
 <p class="made">Made with <span class="red" role="img" aria-label="love">♥</span> by <a href="/">Ritesh</a><br><a href="/lab/">More from the Lab</a></p>
 </div>
 <div class="panel" id="fullhelp" popover>
@@ -464,6 +465,12 @@ function dayProgress(now, wake, sleep) {
   return { done, total };
 }
 
+// How long 1% of the waking day lasts, to the nearest second.
+function onePercent(total) {
+  const s = Math.round(total / 100);
+  return `${Math.floor(s / 60)} min ${s % 60} s`;
+}
+
 const isTime = t => /^([01]\d|2[0-3]):[0-5]\d$/.test(t);
 const seconds = t => +t.slice(0, 2) * 3600 + +t.slice(3) * 60;
 const two = n => String(n).padStart(2, '0');
@@ -606,6 +613,10 @@ function route() {
   const real = d && d <= new Date(Date.UTC(y, m, 0)).getUTCDate();
   return { y: +y, m: +m || 0, date: real ? `${y}-${two(m)}-${two(d)}` : '' };
 }
+function showOnePercent() {
+  const wake = seconds(times.wake), sleep = seconds(times.sleep);
+  document.getElementById('onepercent').textContent = `1% of your day = ${onePercent(dayProgress(0, wake, sleep).total)} (awake ${clockText(wake)} to ${clockText(sleep)})`;
+}
 function show() {
   const { y, m, date } = route();
   YEAR = y;
@@ -615,6 +626,7 @@ function show() {
   document.body.className = DAY ? `day${SHOW.sky ? ' skyon' : ''}` : m ? 'month' : 'year';
   app.innerHTML = DAY ? dayPage() : m ? monthPage(m) : yearPage();
   paintSky(dayNow().now);
+  showOnePercent();
   document.title = DAY ? app.querySelector('h1').textContent : m ? `${MONTHS[m - 1]} ${YEAR}` : `Calendar ${YEAR}`;
 }
 
@@ -661,6 +673,7 @@ app.addEventListener('input', e => {
   times[e.target.id] = e.target.value;
   try { localStorage.setItem('calendar-times', JSON.stringify(times)); } catch {}
   updateDay();
+  showOnePercent();
 });
 for (const input of document.querySelectorAll('[data-show]')) {
   input.checked = SHOW[input.dataset.show];
