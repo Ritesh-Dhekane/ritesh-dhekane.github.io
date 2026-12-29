@@ -51,9 +51,12 @@ nav{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:
 .seg a:focus-visible{outline-offset:-3px;border-radius:18px}
 .seg .off{color:var(--muted);opacity:.4;cursor:default}
 .pick{position:relative}
+.seg .pick{gap:4px;min-width:108px}
+.top>.pick{display:flex;align-items:center;gap:6px;border-radius:18px}
+.down{color:var(--muted)}
 .pick select{position:absolute;inset:0;width:100%;opacity:0;font-size:16px;cursor:pointer}
 .pick select option{background:var(--bg);color:var(--text)}
-.pick:focus-within{outline:2px solid var(--text);outline-offset:-3px;border-radius:18px}
+.pick:has(select:focus-visible){outline:2px solid var(--text);outline-offset:-3px;border-radius:18px}
 .btn:hover,.pick:hover,.seg a:hover{background:var(--soft)}
 .icon{width:36px;padding:0;color:var(--muted)}
 .icon:hover{color:var(--text)}
@@ -118,6 +121,7 @@ td.hol a{font-weight:600}
 .months th,.months td{padding:0;text-align:center;height:round(calc(var(--u)*1.2),1px);font-size:calc(var(--u)*.54);line-height:1}
 .months th{height:var(--u);font-size:calc(var(--u)*.44)}
 .months td>a{width:var(--u);height:var(--u);margin:0 auto}
+@media (max-width:960px){body{--h1:24px}.top{column-gap:8px}nav{gap:6px}.btn:not(.icon),.seg>*{padding:0 10px}.seg .arrow{width:32px}.seg .pick{min-width:92px}}
 @media (orientation:portrait){.months{grid-template:repeat(4,minmax(0,1fr))/repeat(3,minmax(0,1fr))}}
 
 .month th{padding:0 8px 8px 13px;text-align:left;font-size:13px;line-height:20px}
@@ -141,6 +145,34 @@ td.hol a{font-weight:600}
   .month td{height:52px;padding:8px 0;text-align:center}
   .month .cell>a{width:34px;height:34px}
   .month .name{display:none}
+}
+
+/* Week: a grid of equal cards, four days above three; two per row on phones. */
+.days{flex:1;display:grid;gap:var(--gap);list-style:none;margin:0;padding:0}
+.days li{grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:16px;overflow-wrap:break-word}
+.days li[aria-current]{border-color:var(--today)}
+.days li:has(a){cursor:pointer}
+.days .wd{color:var(--muted);font-size:13px;font-weight:500}
+.days a{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;font-size:20px;text-decoration:none;font-variant-numeric:tabular-nums}
+.days a:not(.done,.today){justify-items:start} /* no circle: the number lines up with the text */
+.days .hol{font-weight:600}
+.days .red{color:var(--red)}
+.days .names{font-size:14px;line-height:1.35}
+.days .names span{display:block}
+.days .names span+span{margin-top:4px}
+.days .foot{margin:auto 0 0}
+.days.fifteen li:nth-child(n){grid-column:auto}
+@media (min-width:701px){
+  .days{grid-template:repeat(2,minmax(190px,1fr))/repeat(8,minmax(0,1fr))}
+  .days li{padding:clamp(14px,2vmin,24px)}
+  .days li:nth-child(5){grid-column:2/span 2} /* half a card in, so the lower three are centred */
+  .days li:has(a):hover{background:var(--soft)}
+  .days .wd{font-size:15px}
+  .days a{width:72px;height:72px;font-size:34px}
+  .days .names{font-size:16px}
+  .days .foot{font-size:14px;line-height:20px}
+  .fifteen{grid-template:repeat(3,minmax(170px,1fr))/repeat(5,minmax(0,1fr))}
+  .fifteen a{width:56px;height:56px;font-size:26px}
 }
 
 .main{display:flex;gap:8px}
@@ -192,18 +224,19 @@ td.hol a{font-weight:600}
   body{--h1:22px;--gap:10px;--side:10px}
   main{padding:calc(10px + env(safe-area-inset-top)) 10px calc(72px + env(safe-area-inset-bottom))}
   .top{flex-wrap:nowrap;gap:0 8px}
-  .month .top,.day .top{flex-wrap:wrap}
+  .month .top,.week .top,.day .top{flex-wrap:wrap}
   .title{display:contents}
-  .month .top h1,.day .top h1{margin-right:auto}
+  .month .top h1,.week .top h1,.day .top h1{margin-right:auto}
+  .week .top h1{font-size:16px}
   .sub{order:1;width:100%;font-size:14px}
   nav{flex:none;gap:6px}
   .icon{width:36px;height:36px;padding:0}
   .main{position:fixed;z-index:2;inset:auto 0 0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
   .main .btn,.main .seg{height:48px;border-radius:24px;font-size:15px}
   .main .seg{flex:1}
-  .main .seg>*{flex:1}
-  .main .seg .arrow{flex:0 0 64px}
-  .main>.btn{padding:0 24px}
+  .main .seg>*{flex:1;padding:0 6px}
+  .main .seg .arrow{flex:0 1 50px;min-width:36px}
+  .main>.btn{flex:none;padding:0 18px}
   .main>.btn:only-child{flex:1}
   .months{gap:6px 9px}
   .months section>*{--u:round(down,min(100cqw/7,100cqh/9.7),1px)}
@@ -220,6 +253,16 @@ td.hol a{font-weight:600}
   .short{display:inline}
   .long,.begins{display:none}
   .list li{padding:11px 0;font-size:16px}
+  .days{grid-template:repeat(4,minmax(118px,1fr))/repeat(4,minmax(0,1fr))}
+  .days li{gap:4px;padding:10px 12px}
+  .days li:last-child{grid-column:2/span 2}
+  .fifteen{grid-template:repeat(5,minmax(118px,1fr))/repeat(3,minmax(0,1fr))}
+  .fifteen li{padding:10px 8px}
+  .days .foot{margin:auto 0 0;font-size:12px;line-height:16px}
+  .days .tithi{flex-direction:row}
+  .days .long{display:inline}
+  .days .begins{display:block}
+  .days .short{display:none}
   .on{font-size:16px}
   .rest{display:none}
   .now{padding-bottom:calc(var(--strip) + var(--head) + var(--gap) + 10px - 72px)}
@@ -268,7 +311,7 @@ td.hol a{font-weight:600}
 <label class="switch">Festivals and holidays<input type="checkbox" role="switch" data-show="festivals"></label>
 <label class="switch">Sun and sky<input type="checkbox" role="switch" data-show="sky"></label>
 <label class="switch">Percentage left<input type="checkbox" role="switch" data-show="left"></label>
-<p class="hint">Moon, tithi and month show on month pages and in the day view. Sun and sky colours the day view, with sunrise and sunset for Mumbai. Turn off Percentage left to see how much of today is done instead. On small screens, S is Shukla and K is Krushna.</p>
+<p class="hint">Moon, tithi and month show on month, week and 15-day pages and in the day view. Sun and sky colours the day view, with sunrise and sunset for Mumbai. Turn off Percentage left to see how much of today is done instead. On small screens, S is Shukla and K is Krushna.</p>
 </div>
 
 <script src="festivals.js"></script>
@@ -305,7 +348,7 @@ let today = getToday();
 const thisYear = () => Math.min(LAST, Math.max(FIRST, +today.slice(0, 4)));
 
 // The year on screen, its number of days and its festivals; show() sets them from the address.
-let YEAR, TOTAL, DAYS, DAY; // DAY is the date of the day view, or empty
+let YEAR, TOTAL, DAYS, DAY, FROM, COUNT; // DAY is the date of the day view, or empty; FROM is a date in the week view (COUNT 7) or the first of 15 days (COUNT 15), or empty
 
 const iso = (m, d) => `${YEAR}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 const weekday = (m, d) => new Date(Date.UTC(YEAR, m - 1, d)).getUTCDay();
@@ -355,10 +398,9 @@ function tithiCell(t) {
   const row = SHOW.moon || text ? `<span class="tithi" title="${t.text}">${SHOW.moon ? moon(t.n) : ''}${text}</span>` : '';
   return begins || row ? `<div class="foot">${begins}${row}</div>` : '';
 }
-function marathiTitle(m) {
+function marathiTitle(dates) {
   if (!marathi() || !SHOW.month) return '';
-  const last = new Date(Date.UTC(YEAR, m, 0)).getUTCDate(), names = new Set();
-  for (let d = 1; d <= last; d++) names.add(tithiOf(iso(m, d)).month);
+  const names = new Set(dates.map(date => tithiOf(date).month));
   return `<p class="sub">${[...names].join(' – ')}</p>`;
 }
 function marathiDay() {
@@ -418,6 +460,7 @@ const FULL = document.fullscreenEnabled || !matchMedia('(display-mode: standalon
 const isDark = () => document.documentElement.dataset.theme === 'dark';
 const THEME = () => `<button class="btn icon" id="theme" aria-label="Dark mode" aria-pressed="${isDark()}" title="Light or dark">${ICON('M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z', 'moon')}${ICON('M10.8 8a2.8 2.8 0 1 1-5.6 0 2.8 2.8 0 0 1 5.6 0zM8 1v1.2M8 13.8V15M1 8h1.2M13.8 8H15M3.05 3.05l.85.85M12.1 12.1l.85.85M3.05 12.95l.85-.85M12.1 3.9l.85-.85', 'sun')}</button>`;
 const GEAR = `<button class="btn icon" popovertarget="settings" aria-label="Settings" title="Settings">${ICON('M2 5h6M12 5h2M2 11h2M8 11h6M10 3.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM6 9.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z')}</button>`;
+const DOWN = ICON('M4.5 6.5 8 10l3.5-3.5', 'down');
 const TODAY = '<a class="btn" href="#day">Today</a>';
 const INFO = `<button class="btn icon" popovertarget="key" aria-label="What the colours mean">${ICON('M8 7.5v4M8 4.6v.01')}</button>`;
 
@@ -441,19 +484,64 @@ function dayAt(step) {
   return y >= FIRST && y <= LAST && [dayLink(date), `${d} ${MONTHS[m - 1]} ${y}`];
 }
 
+// The seven dates, Sunday to Saturday, of the week a date is in.
+function weekDates(date) {
+  return datesFrom(date, 7, -new Date(date).getUTCDay());
+}
+function datesFrom(date, count, shift = 0) {
+  return Array.from({ length: count }, (_, i) => new Date(Date.parse(date) + (shift + i) * 864e5).toISOString().slice(0, 10));
+}
+const spanDates = date => (COUNT === 7 ? weekDates(date) : datesFrom(date, COUNT));
+const inRange = date => +date.slice(0, 4) >= FIRST && +date.slice(0, 4) <= LAST;
+function spanTitle(dates) {
+  const [a, b] = [dates[0], dates.at(-1)].map(x => x.split('-').map(Number)), short = m => MONTHS[m - 1].slice(0, 3);
+  return `${a[2]}${a[1] === b[1] ? '' : ` ${short(a[1])}`} – ${b[2]} ${short(b[1])} ${b[0]}`;
+}
+function weekLink(date) {
+  const dates = weekDates(date);
+  return dates.includes(today) ? '#week' : `#week-${dates.find(inRange).replace(/-0/g, '-')}`;
+}
+const fifteenLink = date => (date === today ? '#15days' : `#15days-${date.replace(/-0/g, '-')}`);
+// The dropdown between the arrows: every view of the date on screen. A week counts as the month its middle day is in.
+function viewPicker(view, date, middle = date) {
+  const [y, m] = middle.split('-').map(Number);
+  const views = { Day: dayLink(date), Week: weekLink(date), '15 days': fifteenLink(date), Month: `#${y}-${m}`, Year: `#${y}` };
+  return `<label class="pick">${view}${DOWN}<select id="view" aria-label="View">${Object.entries(views).map(([name, link]) => `<option value="${link}"${name === view ? ' selected' : ''}>${name}</option>`).join('')}</select></label>`;
+}
+function spanAt(step) {
+  const dates = spanDates(datesFrom(FROM, 1, step * COUNT)[0]), first = dates.find(inRange);
+  return first && [COUNT === 7 ? weekLink(first) : fifteenLink(first), spanTitle(dates)];
+}
+
 function yearPage() {
   const years = Array.from({ length: LAST - FIRST + 1 }, (_, i) => `<option${FIRST + i === YEAR ? ' selected' : ''}>${FIRST + i}</option>`).join('');
-  return `${yearBar()}<header class="top"><h1 tabindex="-1">${YEAR}</h1><nav aria-label="Calendar"><span class="main">${pager(yearAt(YEAR - 1), `<label class="pick">Years<select id="year" aria-label="Go to year">${years}</select></label>`, yearAt(YEAR + 1))}${TODAY}</span>${THEME()}${FULL}${GEAR}${INFO}</nav></header>
+  return `${yearBar()}<header class="top"><div class="pick"><h1 tabindex="-1">${YEAR}</h1>${DOWN}<select id="year" aria-label="Go to year">${years}</select></div><nav aria-label="Calendar"><span class="main">${pager(yearAt(YEAR - 1), viewPicker('Year', today.startsWith(YEAR) ? today : iso(1, 1)), yearAt(YEAR + 1))}${TODAY}</span>${THEME()}${FULL}${GEAR}${INFO}</nav></header>
 <div class="months">${MONTHS.map((name, i) => `<section><h2><a href="#${YEAR}-${i + 1}">${name}</a></h2>${table(i + 1, false)}</section>`).join('')}</div>`;
 }
 
 function monthPage(m) {
+  const dates = Array.from({ length: new Date(Date.UTC(YEAR, m, 0)).getUTCDate() }, (_, i) => iso(m, i + 1));
   const list = DAYS.filter(x => x.d.startsWith(iso(m, 1).slice(0, 8))).map(x => {
     const d = +x.d.slice(8);
     return `<li><time datetime="${x.d}">${WEEK[weekday(m, d)].slice(0, 3)} ${d} ${MONTHS[m - 1].slice(0, 3)}</time><span class="${x.hol ? 'red' : ''}">${label(x)}</span></li>`;
   }).join('');
-  return `${yearBar()}<header class="top"><div class="title"><h1 tabindex="-1">${MONTHS[m - 1]} ${YEAR}</h1>${marathiTitle(m)}</div><nav aria-label="Calendar"><span class="main">${pager(monthAt(m - 1), `<a href="#${YEAR}">Year</a>`, monthAt(m + 1))}${TODAY}</span>${THEME()}${FULL}${GEAR}${INFO}</nav></header>
+  return `${yearBar()}<header class="top"><div class="title"><h1 tabindex="-1">${MONTHS[m - 1]} ${YEAR}</h1>${marathiTitle(dates)}</div><nav aria-label="Calendar"><span class="main">${pager(monthAt(m - 1), viewPicker('Month', dates.includes(today) ? today : dates[0]), monthAt(m + 1))}${TODAY}</span>${THEME()}${FULL}${GEAR}${INFO}</nav></header>
 <div class="grid">${table(m, true)}</div>${list ? `<ul class="list">${list}</ul>` : ''}`;
+}
+
+// The week, or 15 days from a date.
+function daysPage() {
+  const dates = spanDates(FROM), week = COUNT === 7;
+  const events = SHOW.festivals ? [...new Set(dates.map(x => +x.slice(0, 4)))].flatMap(festivals) : []; // the days can be in two years
+  const days = dates.map(date => {
+    const w = new Date(date).getUTCDay(), wd = `<span class="wd${w ? '' : ' red'}">${WEEK[w].slice(0, 3)}</span>`;
+    if (!inRange(date)) return `<li>${wd}</li>`;
+    const [, month, d] = date.split('-').map(Number), on = events.filter(x => x.d === date), hol = on.some(x => x.hol);
+    const cls = [(hol || !w) && 'red', hol && 'hol', date < today && 'done', date === today && 'today'].filter(Boolean).join(' ');
+    return `<li${date === today ? ' aria-current="date"' : ''}>${wd}<a class="${cls}" href="${dayLink(date)}" aria-label="${WEEK[w]} ${d} ${MONTHS[month - 1]}">${d}</a><div class="names">${on.map(x => `<span class="${x.hol ? 'red' : ''}">${label(x)}</span>`).join('')}</div>${marathi() ? tithiCell(tithiOf(date)) : ''}</li>`;
+  }).join('');
+  return `${yearBar()}<header class="top"><div class="title"><h1 tabindex="-1">${spanTitle(dates)}</h1>${marathiTitle(dates.filter(inRange))}</div><nav aria-label="Calendar"><span class="main">${pager(spanAt(-1), viewPicker(week ? 'Week' : '15 days', ...(dates.includes(today) ? [today] : [dates.find(inRange), week && inRange(dates[3]) ? dates[3] : undefined])), spanAt(1))}${TODAY}</span>${THEME()}${FULL}${GEAR}${INFO}</nav></header>
+<ol class="days${week ? '' : ' fifteen'}">${days}</ol>`;
 }
 
 // Seconds of the waking day done and in total. Sleep can be after midnight. While asleep, the first
@@ -571,7 +659,7 @@ function dayPage() {
   const isToday = DAY === today, name = short(WEEK[new Date(DAY).getUTCDay()]);
   const title = today.startsWith(y) ? `${name}, ${d} ${MONTHS[m - 1]}` : `${name}, ${d} ${short(MONTHS[m - 1])} ${y}`;
   const on = DAYS.filter(x => x.d === DAY).map(x => `<span class="${x.hol ? 'red' : ''}">${label(x)}</span>`).join(' · ');
-  return `<header class="top"><div class="title"><h1 tabindex="-1">${title}</h1>${SHOW.sky ? '' : marathiDay()}</div><nav aria-label="Calendar"><span class="main">${pager(dayAt(-1), `<a href="#${y}-${m}">Month</a>`, dayAt(1))}${isToday ? '' : TODAY}</span>${SHOW.sky ? '' : THEME()}${FULL}${GEAR}${INFO}</nav></header>
+  return `<header class="top"><div class="title"><h1 tabindex="-1">${title}</h1>${SHOW.sky ? '' : marathiDay()}</div><nav aria-label="Calendar"><span class="main">${pager(dayAt(-1), viewPicker('Day', DAY), dayAt(1))}${TODAY}</span>${SHOW.sky ? '' : THEME()}${FULL}${GEAR}${INFO}</nav></header>
 ${skyPage()}<div class="now">${on ? `<p class="on">${on}</p>` : ''}${isToday ? todayBody() : otherBody()}</div>`;
 }
 function todayBody() {
@@ -605,35 +693,39 @@ function updateDay() {
   el.querySelector('.tip').textContent = `${percent}% ${side()}`;
 }
 
-// #2031 is a year, #2031-8 a month, #2031-8-15 a day, #day today; anything else is the current year.
+// #2031 is a year, #2031-8 a month, #2031-8-15 a day, #week-2031-8-15 the week with that day, #15days-2031-8-15 the 15 days from it, #day today, #week this week, #15days the 15 days from today; anything else is the current year.
 function route() {
   if (location.hash === '#day') return { y: thisYear(), m: 0, date: today };
-  const [, y, m, d] = /^#(2\d{3})(?:-([1-9]|1[0-2])(?:-([1-9]|[12]\d|3[01]))?)?$/.exec(location.hash) || [];
+  if (['#week', '#15days'].includes(location.hash) && inRange(today)) return { y: thisYear(), m: 0, date: '', from: today, count: location.hash === '#week' ? 7 : 15 };
+  const [, span, y, m, d] = /^#((?:week|15days)-(?=\d+-\d+-))?(2\d{3})(?:-([1-9]|1[0-2])(?:-([1-9]|[12]\d|3[01]))?)?$/.exec(location.hash) || [];
   if (!(y >= FIRST && y <= LAST)) return { y: thisYear(), m: 0, date: '' };
   const real = d && d <= new Date(Date.UTC(y, m, 0)).getUTCDate();
-  return { y: +y, m: +m || 0, date: real ? `${y}-${two(m)}-${two(d)}` : '' };
+  const date = real ? `${y}-${two(m)}-${two(d)}` : '';
+  return span ? { y: +y, m: +m, date: '', from: date, count: span === 'week-' ? 7 : 15 } : { y: +y, m: +m || 0, date };
 }
 function showOnePercent() {
   const wake = seconds(times.wake), sleep = seconds(times.sleep);
   document.getElementById('onepercent').textContent = `1% of your day = ${onePercent(dayProgress(0, wake, sleep).total)} (awake ${clockText(wake)} to ${clockText(sleep)})`;
 }
 function show() {
-  const { y, m, date } = route();
+  const { y, m, date, from, count } = route();
   YEAR = y;
   DAY = date;
+  FROM = from;
+  COUNT = count;
   TOTAL = (Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1)) / 864e5;
   DAYS = SHOW.festivals ? festivals(y) : [];
-  document.body.className = DAY ? `day${SHOW.sky ? ' skyon' : ''}` : m ? 'month' : 'year';
-  app.innerHTML = DAY ? dayPage() : m ? monthPage(m) : yearPage();
+  document.body.className = DAY ? `day${SHOW.sky ? ' skyon' : ''}` : FROM ? 'week' : m ? 'month' : 'year';
+  app.innerHTML = DAY ? dayPage() : FROM ? daysPage() : m ? monthPage(m) : yearPage();
   paintSky(dayNow().now);
   showOnePercent();
-  document.title = DAY ? app.querySelector('h1').textContent : m ? `${MONTHS[m - 1]} ${YEAR}` : `Calendar ${YEAR}`;
+  document.title = DAY || FROM ? app.querySelector('h1').textContent : m ? `${MONTHS[m - 1]} ${YEAR}` : `Calendar ${YEAR}`;
 }
 
-// Next or previous month or year, from the arrow keys or a swipe.
+// Next or previous day, week, month or year, from the arrow keys or a swipe.
 function turn(step) {
   const { y, m } = route();
-  const to = DAY ? dayAt(step) : m ? monthAt(m + step) : yearAt(y + step);
+  const to = DAY ? dayAt(step) : FROM ? spanAt(step) : m ? monthAt(m + step) : yearAt(y + step);
   if (to) location.hash = to[0];
 }
 let touch = null;
@@ -666,7 +758,7 @@ app.addEventListener('click', e => {
   const button = e.target.closest('button');
   if (button?.id === 'full') toggleFull();
   if (button?.id === 'theme') toggleTheme(button);
-  if (!e.target.closest('a')) e.target.closest('.month td')?.querySelector('a')?.click(); // anywhere in the date's box
+  if (!e.target.closest('a')) e.target.closest('.month td, .days li')?.querySelector('a')?.click(); // anywhere in the date's box
 });
 app.addEventListener('input', e => {
   if (!(e.target.id in times) || !isTime(e.target.value)) return; // half-typed time
@@ -684,7 +776,7 @@ for (const input of document.querySelectorAll('[data-show]')) {
     show();
   });
 }
-app.addEventListener('change', e => { if (e.target.id === 'year') location.hash = e.target.value; });
+app.addEventListener('change', e => { if (e.target.matches('#year, #view')) location.hash = e.target.value; });
 addEventListener('keydown', e => {
   if (e.target.matches('input, select') || e.ctrlKey || e.metaKey || e.altKey) return;
   const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
