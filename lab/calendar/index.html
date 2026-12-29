@@ -17,7 +17,8 @@
 <script>
 // Before the page draws, so dark mode never flashes white. ?theme=dark wins over the saved choice.
 {
-  let theme = new URLSearchParams(location.search).get('theme');
+  const host = window.frameElement?.calendarHost; // inside another app: its theme
+  let theme = host ? (host.dark ? 'dark' : 'light') : new URLSearchParams(location.search).get('theme');
   try { theme ||= localStorage.getItem('calendar-theme'); } catch {}
   if (theme === 'dark') document.documentElement.dataset.theme = 'dark';
 }
@@ -219,6 +220,18 @@ td.hol a{font-weight:600}
 .panel .switch+.switch{margin-top:4px}
 .panel .hint{margin-top:10px;color:var(--muted);font-size:12px}
 
+/* Icons from the app this page is shown in. */
+.items{display:flex;flex-wrap:wrap;gap:3px 10px;color:var(--muted);font-size:12px;line-height:18px}
+.item{position:relative;display:inline-flex;align-items:center;gap:4px;min-width:0}
+.items svg{flex:none;width:18px;height:18px}
+.month .items{margin:4px 2px 0 6px}
+.days .items{gap:4px 12px;font-size:14px;line-height:20px}
+.days .items svg{width:20px;height:20px}
+button.items{justify-content:center;gap:8px 20px;max-width:100%;margin:0 auto 8px;padding:8px 16px;border:0;border-radius:18px;background:none;color:var(--text);font:500 15px/22px 'Inter',system-ui,sans-serif;text-align:left;cursor:pointer}
+button.items svg{width:24px;height:24px}
+button.items:hover{background:var(--soft)}
+button.items:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+
 /* Phones: main buttons in a bar at the bottom, small tools beside the title, dates as large as the width allows. */
 @media (max-width:700px){
   body{--h1:22px;--gap:10px;--side:10px}
@@ -247,6 +260,13 @@ td.hol a{font-weight:600}
   .month td{height:clamp(54px,8.4dvh,72px)}
   .month .cell{align-items:center;min-height:0}
   .month .cell>a{font-size:16px}
+  .month .items{justify-content:center;gap:2px;margin:6px 0 0}
+  .month .items svg{width:14px;height:14px}
+  .month .val{display:none}
+  .days .items{gap:2px 8px;font-size:12px;line-height:16px}
+  .days .items svg{width:16px;height:16px}
+  button.items{gap:4px 14px;padding:6px 8px;font-size:14px}
+  button.items svg{width:20px;height:20px}
   .foot{margin:8px 0 0;padding:0;font-size:11px;line-height:12px}
   .tithi{flex-direction:column;gap:4px}
   .tithi .luna{width:14px;height:14px}
@@ -314,27 +334,14 @@ td.hol a{font-weight:600}
 <p class="hint">Moon, tithi and month show on month, week and 15-day pages and in the day view. Sun and sky colours the day view, with sunrise and sunset for Mumbai. Turn off Percentage left to see how much of today is done instead. On small screens, S is Shukla and K is Krushna.</p>
 </div>
 
-<script src="festivals.js"></script>
-<script>
-'use strict';
+<script type="module">
+import { festivalsOf, fastsOf } from './data/index.js';
+// An app can show this page in an iframe of its own origin and set `calendarHost` on the iframe element:
+// { dark, items(date) => [{ path, label, value, short }], open(date) }. README.md explains it. Without a host nothing changes.
+const HOST = window.frameElement?.calendarHost;
 const FIRST = 2000, LAST = 2100;
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const WEEK = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-// Same date every year. hol = public holiday in Maharashtra. The moving festivals are in festivals.js.
-const FIXED = [
-  { on: '01-01', n: "New Year's Day" },
-  { on: '01-26', n: 'Republic Day', hol: true },
-  { on: '02-19', n: 'Shivaji Maharaj Jayanti', hol: true },
-  { on: '04-14', n: 'Ambedkar Jayanti', hol: true },
-  { on: '05-01', n: 'Maharashtra Day', hol: true },
-  { on: '08-15', n: 'Independence Day', hol: true },
-  { on: '10-02', n: 'Gandhi Jayanti', hol: true },
-  { on: '12-25', n: 'Christmas', hol: true },
-];
-function festivals(year) {
-  const moving = MOVING.flatMap(({ d, ...x }) => d.split(' ').filter(t => t.startsWith(year)).map(t => ({ ...x, d: `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6)}` })));
-  return [...FIXED.map(x => ({ ...x, d: `${year}-${x.on}` })), ...moving].sort((a, b) => a.d.localeCompare(b.d));
-}
 const app = document.getElementById('app');
 
 // ?date=2027-06-15 and ?time=14:30 preview another moment.
@@ -352,6 +359,7 @@ let YEAR, TOTAL, DAYS, DAY, FROM, COUNT; // DAY is the date of the day view, or 
 
 const iso = (m, d) => `${YEAR}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 const weekday = (m, d) => new Date(Date.UTC(YEAR, m - 1, d)).getUTCDay();
+const specialOf = y => HOST ? [...festivalsOf(y), ...fastsOf(y)].sort((a, b) => a.d.localeCompare(b.d)) : festivalsOf(y);
 const label = x => x.n + (x.moon ? ' *' : '');
 
 // What to show, from the settings panel.
@@ -362,27 +370,11 @@ try { // storage can be blocked; the defaults still work
 } catch {}
 
 // Marathi calendar. Its data loads only when something needs it.
-const MARATHI = ['Chaitra', 'Vaishakh', 'Jyeshtha', 'Ashadh', 'Shravan', 'Bhadrapad', 'Ashwin', 'Kartik', 'Margashirsha', 'Paush', 'Magh', 'Phalgun'];
-let monthStarts;
-const marathi = () => monthStarts && (SHOW.moon || SHOW.tithi || SHOW.month);
+let tithiOn;
+const marathi = () => tithiOn && (SHOW.moon || SHOW.tithi || SHOW.month);
 function loadMarathi() {
-  if (monthStarts || !(SHOW.moon || SHOW.tithi || SHOW.month) || document.getElementById('tithi-data')) return;
-  const script = document.createElement('script');
-  script.id = 'tithi-data';
-  script.src = 'tithi.js';
-  script.onload = () => {
-    monthStarts = MARATHI_MONTHS.split(' ').map(x => ({ d: `${x.slice(0, 4)}-${x.slice(4, 6)}-${x.slice(6, 8)}`, name: (x.endsWith('+') ? 'Adhik ' : '') + MARATHI[parseInt(x.slice(9)) - 1] }));
-    show();
-  };
-  script.onerror = () => script.remove(); // the next switch tries again
-  document.body.append(script);
-}
-function tithiOf(date) {
-  const letter = TITHI[date.slice(0, 4)]?.[Math.round((Date.parse(date) - Date.parse(date.slice(0, 4))) / 864e5)];
-  if (!letter) return null; // outside 2000 to 2100
-  const code = letter.charCodeAt(0), n = code > 90 ? code - 70 : code - 64;
-  const month = monthStarts.findLast(x => x.d <= date);
-  return { n, count: n > 15 ? n - 15 : n, paksha: n > 15 ? 'Krushna' : 'Shukla', full: { 15: 'Purnima', 30: 'Amavasya' }[n], get text() { return this.full || `${this.paksha} ${this.count}`; }, month: month.name, first: month.d === date };
+  if (tithiOn || !(SHOW.moon || SHOW.tithi || SHOW.month)) return;
+  import('./data/tithi.js').then(data => { tithiOn = data.tithiOn; show(); }, () => {}); // without it the page still works
 }
 // The lit part grows from the right until Purnima (n = 15), then shrinks towards the left.
 function moon(n, detail = '') {
@@ -400,14 +392,26 @@ function tithiCell(t) {
 }
 function marathiTitle(dates) {
   if (!marathi() || !SHOW.month) return '';
-  const names = new Set(dates.map(date => tithiOf(date).month));
+  const names = new Set(dates.map(date => tithiOn(date).month));
   return `<p class="sub">${[...names].join(' – ')}</p>`;
 }
 function marathiDay() {
-  const t = marathi() && tithiOf(DAY);
+  const t = marathi() && tithiOn(DAY);
   if (!t) return '';
   const text = [SHOW.month && t.month, SHOW.tithi && `${t.paksha} Paksha ${t.full || t.count}`].filter(Boolean).join(' · ');
   return `<p class="sub lunar">${SHOW.moon ? moon(t.n) : ''}${text}</p>`;
+}
+
+// The host's icons for a date: short values in the date's box, full ones in the day view, where they open the host's details.
+const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+function hostItems(date, full) {
+  const items = HOST?.items(date) ?? [];
+  if (!items.length) return '';
+  const icons = items.map(x => {
+    const text = full ? x.value || x.label : x.short;
+    return `<span class="item" title="${esc(x.value ? `${x.label}: ${x.value}` : x.label)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x.path}"/></svg><span class="sr">${esc(x.label)}</span>${text ? `<span class="val">${esc(text)}</span>` : ''}</span>`;
+  }).join('');
+  return full ? `<button class="items" id="open" title="See the whole day">${icons}</button>` : `<div class="items">${icons}</div>`;
 }
 
 // A month as a table; `names` prints festival names in the cells, otherwise they are for screen readers only.
@@ -418,7 +422,7 @@ function table(m, names) {
     const date = iso(m, d);
     const on = DAYS.filter(x => x.d === date);
     const hol = on.some(x => x.hol);
-    const t = names && marathi() && tithiOf(date);
+    const t = names && marathi() && tithiOn(date);
     const cls = [
       (hol || weekday(m, d) === 0) && 'red',
       on.length && 'dot',
@@ -429,7 +433,7 @@ function table(m, names) {
     const text = names
       ? on.map(x => `<span class="name${x.hol ? ' red' : ''}">${label(x)}</span>`).join('')
       : on.length ? `<span class="sr">${on.map(label).join(', ')}</span>` : '';
-    cells.push(`<td class="${hol ? 'hol' : ''}"${date === today ? ' aria-current="date"' : ''}>${names ? '<div class="cell">' : ''}<a class="${cls}" href="${dayLink(date)}"${names ? '' : ' tabindex="-1"'}${date < today ? ` style="--p:${(daysBefore(date) / TOTAL).toFixed(3)}"` : ''}>${d}</a>${text}${names ? `${tithiCell(t)}</div>` : ''}</td>`);
+    cells.push(`<td class="${hol ? 'hol' : ''}"${date === today ? ' aria-current="date"' : ''}>${names ? '<div class="cell">' : ''}<a class="${cls}" href="${dayLink(date)}"${names ? '' : ' tabindex="-1"'}${date < today ? ` style="--p:${(daysBefore(date) / TOTAL).toFixed(3)}"` : ''}>${d}</a>${text}${names ? `${hostItems(date)}${tithiCell(t)}</div>` : ''}</td>`);
   }
   while (cells.length % 7) cells.push('<td></td>');
   const rows = [];
@@ -532,13 +536,13 @@ function monthPage(m) {
 // The week, or 15 days from a date.
 function daysPage() {
   const dates = spanDates(FROM), week = COUNT === 7;
-  const events = SHOW.festivals ? [...new Set(dates.map(x => +x.slice(0, 4)))].flatMap(festivals) : []; // the days can be in two years
+  const events = SHOW.festivals ? [...new Set(dates.map(x => +x.slice(0, 4)))].flatMap(specialOf) : []; // the days can be in two years
   const days = dates.map(date => {
     const w = new Date(date).getUTCDay(), wd = `<span class="wd${w ? '' : ' red'}">${WEEK[w].slice(0, 3)}</span>`;
     if (!inRange(date)) return `<li>${wd}</li>`;
     const [, month, d] = date.split('-').map(Number), on = events.filter(x => x.d === date), hol = on.some(x => x.hol);
     const cls = [(hol || !w) && 'red', hol && 'hol', date < today && 'done', date === today && 'today'].filter(Boolean).join(' ');
-    return `<li${date === today ? ' aria-current="date"' : ''}>${wd}<a class="${cls}" href="${dayLink(date)}" aria-label="${WEEK[w]} ${d} ${MONTHS[month - 1]}">${d}</a><div class="names">${on.map(x => `<span class="${x.hol ? 'red' : ''}">${label(x)}</span>`).join('')}</div>${marathi() ? tithiCell(tithiOf(date)) : ''}</li>`;
+    return `<li${date === today ? ' aria-current="date"' : ''}>${wd}<a class="${cls}" href="${dayLink(date)}" aria-label="${WEEK[w]} ${d} ${MONTHS[month - 1]}">${d}</a><div class="names">${on.map(x => `<span class="${x.hol ? 'red' : ''}">${label(x)}</span>`).join('')}</div>${hostItems(date)}${marathi() ? tithiCell(tithiOn(date)) : ''}</li>`;
   }).join('');
   return `${yearBar()}<header class="top"><div class="title"><h1 tabindex="-1">${spanTitle(dates)}</h1>${marathiTitle(dates.filter(inRange))}</div><nav aria-label="Calendar"><span class="main">${pager(spanAt(-1), viewPicker(week ? 'Week' : '15 days', ...(dates.includes(today) ? [today] : [dates.find(inRange), week && inRange(dates[3]) ? dates[3] : undefined])), spanAt(1))}${TODAY}</span>${THEME()}${FULL}${GEAR}${INFO}</nav></header>
 <ol class="days${week ? '' : ' fifteen'}">${days}</ol>`;
@@ -596,7 +600,7 @@ function skyAt(now, { rise, set }) {
 
 function skyPage() {
   if (!SHOW.sky) return '';
-  const { rise, set } = sunTimes(DAY), t = marathi() && SHOW.moon && tithiOf(DAY);
+  const { rise, set } = sunTimes(DAY), t = marathi() && SHOW.moon && tithiOn(DAY);
   const arc = Array.from({ length: 41 }, (_, i) => `${8 + 84 * i / 40} ${100 - 82 * Math.sin(Math.PI * i / 40)}`).join('L');
   return `<div class="sky"><span class="stars"></span><div class="air"><svg class="arc" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${arc}"/></svg><span class="sunball"></span>${t ? `<span class="nightmoon">${moon(t.n, CRATERS)}</span>` : ''}<svg class="hills" viewBox="0 0 390 92" preserveAspectRatio="none" aria-hidden="true"><path class="far" d="M0 50C60 24 110 22 170 46S300 62 390 28V92H0z"/><path class="mid" d="M0 66C70 58 120 30 200 48S320 72 390 46V92H0z"/><path class="near" d="M0 78C90 88 150 74 220 76S330 90 390 74V92H0z"/></svg></div>
 <div class="horizon"><span class="rise">Sunrise ${clockText(rise)}</span>${marathiDay()}<span class="set">Sunset ${clockText(set)}</span></div></div>`;
@@ -660,7 +664,7 @@ function dayPage() {
   const title = today.startsWith(y) ? `${name}, ${d} ${MONTHS[m - 1]}` : `${name}, ${d} ${short(MONTHS[m - 1])} ${y}`;
   const on = DAYS.filter(x => x.d === DAY).map(x => `<span class="${x.hol ? 'red' : ''}">${label(x)}</span>`).join(' · ');
   return `<header class="top"><div class="title"><h1 tabindex="-1">${title}</h1>${SHOW.sky ? '' : marathiDay()}</div><nav aria-label="Calendar"><span class="main">${pager(dayAt(-1), viewPicker('Day', DAY), dayAt(1))}${TODAY}</span>${SHOW.sky ? '' : THEME()}${FULL}${GEAR}${INFO}</nav></header>
-${skyPage()}<div class="now">${on ? `<p class="on">${on}</p>` : ''}${isToday ? todayBody() : otherBody()}</div>`;
+${skyPage()}<div class="now">${on ? `<p class="on">${on}</p>` : ''}${hostItems(DAY, true)}${isToday ? todayBody() : otherBody()}</div>`;
 }
 function todayBody() {
   const { clock, percent, text } = dayNow();
@@ -696,7 +700,7 @@ function updateDay() {
 // #2031 is a year, #2031-8 a month, #2031-8-15 a day, #week-2031-8-15 the week with that day, #15days-2031-8-15 the 15 days from it, #day today, #week this week, #15days the 15 days from today; anything else is the current year.
 function route() {
   if (location.hash === '#day') return { y: thisYear(), m: 0, date: today };
-  if (['#week', '#15days'].includes(location.hash) && inRange(today)) return { y: thisYear(), m: 0, date: '', from: today, count: location.hash === '#week' ? 7 : 15 };
+  if (['#week', '#15days'].includes(location.hash) && inRange(today)) return { y: thisYear(), m: 0, date: '', from: HOST && location.hash === '#15days' ? datesFrom(today, 1, -14)[0] : today, count: location.hash === '#week' ? 7 : 15 }; // a host has things done, so its 15 days end today
   const [, span, y, m, d] = /^#((?:week|15days)-(?=\d+-\d+-))?(2\d{3})(?:-([1-9]|1[0-2])(?:-([1-9]|[12]\d|3[01]))?)?$/.exec(location.hash) || [];
   if (!(y >= FIRST && y <= LAST)) return { y: thisYear(), m: 0, date: '' };
   const real = d && d <= new Date(Date.UTC(y, m, 0)).getUTCDate();
@@ -714,7 +718,7 @@ function show() {
   FROM = from;
   COUNT = count;
   TOTAL = (Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1)) / 864e5;
-  DAYS = SHOW.festivals ? festivals(y) : [];
+  DAYS = SHOW.festivals ? specialOf(y) : [];
   document.body.className = DAY ? `day${SHOW.sky ? ' skyon' : ''}` : FROM ? 'week' : m ? 'month' : 'year';
   app.innerHTML = DAY ? dayPage() : FROM ? daysPage() : m ? monthPage(m) : yearPage();
   paintSky(dayNow().now);
@@ -758,6 +762,10 @@ app.addEventListener('click', e => {
   const button = e.target.closest('button');
   if (button?.id === 'full') toggleFull();
   if (button?.id === 'theme') toggleTheme(button);
+  if (button?.id === 'open') {
+    if (document.fullscreenElement) document.exitFullscreen(); // the details open outside this page
+    HOST.open(DAY);
+  }
   if (!e.target.closest('a')) e.target.closest('.month td, .days li')?.querySelector('a')?.click(); // anywhere in the date's box
 });
 app.addEventListener('input', e => {
@@ -788,6 +796,7 @@ function tick() {
   if (getToday() !== today) { today = getToday(); show(); } else updateDay();
   setTimeout(tick, 1000 - Date.now() % 1000); // on the second, so the clock never skips one
 }
+if (HOST) document.querySelector('.made').remove();
 document.documentElement.classList.add('intro'); // the days fill in once, on opening the page
 setTimeout(() => document.documentElement.classList.remove('intro'), 1200);
 show();
