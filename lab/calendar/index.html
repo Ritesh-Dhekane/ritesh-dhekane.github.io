@@ -266,7 +266,8 @@ td.hol a{font-weight:600}
 <label class="switch">Marathi month<input type="checkbox" role="switch" data-show="month"></label>
 <label class="switch">Festivals and holidays<input type="checkbox" role="switch" data-show="festivals"></label>
 <label class="switch">Sun and sky<input type="checkbox" role="switch" data-show="sky"></label>
-<p class="hint">Moon, tithi and month show on month pages and in the day view. Sun and sky colours the day view, with sunrise and sunset for Mumbai. On small screens, S is Shukla and K is Krushna.</p>
+<label class="switch">Percentage left<input type="checkbox" role="switch" data-show="left"></label>
+<p class="hint">Moon, tithi and month show on month pages and in the day view. Sun and sky colours the day view, with sunrise and sunset for Mumbai. Turn off Percentage left to see how much of today is done instead. On small screens, S is Shukla and K is Krushna.</p>
 </div>
 
 <script src="festivals.js"></script>
@@ -310,7 +311,7 @@ const weekday = (m, d) => new Date(Date.UTC(YEAR, m - 1, d)).getUTCDay();
 const label = x => x.n + (x.moon ? ' *' : '');
 
 // What to show, from the settings panel.
-const SHOW = { moon: false, tithi: false, month: false, festivals: true, sky: false };
+const SHOW = { moon: false, tithi: false, month: false, festivals: true, sky: true, left: true };
 try { // storage can be blocked; the defaults still work
   const saved = JSON.parse(localStorage.getItem('calendar-show')) || {};
   for (const k in SHOW) if (typeof saved[k] === 'boolean') SHOW[k] = saved[k];
@@ -401,6 +402,9 @@ function daysBefore(date) {
 function bar(id, name, percent, tip) {
   return `<div class="bar" id="${id}" tabindex="0" role="progressbar" aria-label="${name}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}" aria-valuetext="${tip}" style="--done-pc:${percent}"><i></i><span class="tip">${tip}</span></div>`;
 }
+// The day's percentage done, or what is left of it if the settings say so.
+const shown = percent => SHOW.left ? 100 - percent : percent;
+const side = () => SHOW.left ? 'left' : 'done';
 function yearBar() {
   const done = daysBefore(today), percent = Math.floor(done / TOTAL * 100);
   return bar('yearbar', `${YEAR} progress`, percent, `${done} days done · ${TOTAL - done} left · ${percent}%`);
@@ -550,8 +554,8 @@ function dayNow() {
   return {
     now,
     clock: clockText(now, true),
-    percent: (Math.floor(done * 10000 / total) / 100).toFixed(2),
-    text: done === 0 ? 'Day not started' : done === total ? 'Day done' : `${span(done)} done · ${span(total - done)} left`,
+    percent: shown(Math.floor(done * 10000 / total) / 100).toFixed(2),
+    text: done === 0 ? 'Day not started' : done === total ? 'Day done' : (SHOW.left ? [`${span(total - done)} left`, `${span(done)} done`] : [`${span(done)} done`, `${span(total - done)} left`]).join(' · '), // the percentage's own side first
   };
 }
 
@@ -566,7 +570,7 @@ ${skyPage()}<div class="now">${on ? `<p class="on">${on}</p>` : ''}${isToday ? t
 function todayBody() {
   const { clock, percent, text } = dayNow();
   const [whole, decimals] = percent.split('.');
-  return `<p class="percent"><span id="whole">${whole}</span><small id="decimals">.${decimals}%</small></p><p class="left" id="left">${text}</p>${bar('daybar', 'Day progress', percent, `${percent}% done`)}
+  return `<p class="percent"><span id="whole">${whole}</span><small id="decimals">.${decimals}%</small></p><p class="left" id="left">${text}</p>${bar('daybar', 'Day progress', percent, `${percent}% ${side()}`)}
 <div class="times"><label>Wake up<input type="time" id="wake" value="${times.wake}" required></label><p class="clock" id="clock">${clock}</p><label>Sleep<input type="time" id="sleep" value="${times.sleep}" required></label></div>`;
 }
 function otherBody() {
@@ -590,8 +594,8 @@ function updateDay() {
   document.getElementById('left').textContent = text;
   el.style.setProperty('--done-pc', percent);
   el.setAttribute('aria-valuenow', percent);
-  el.setAttribute('aria-valuetext', `${percent}% done`);
-  el.querySelector('.tip').textContent = `${percent}% done`;
+  el.setAttribute('aria-valuetext', `${percent}% ${side()}`);
+  el.querySelector('.tip').textContent = `${percent}% ${side()}`;
 }
 
 // #2031 is a year, #2031-8 a month, #2031-8-15 a day, #day today; anything else is the current year.
