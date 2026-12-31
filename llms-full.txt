@@ -1,0 +1,923 @@
+# Ritesh Dhekane
+
+> Ritesh Dhekane is a full-stack developer in Pune, Maharashtra, India. Web apps, SaaS products and AI tools for people who need them to just work.
+
+Website: https://ritesh-dhekane.github.io/
+
+## About
+
+I'm a software engineer from Pune. By day I build full-stack features on a B2B SaaS product: Spring Boot services, React and TypeScript screens, PostgreSQL, AWS.
+
+Outside work I build my own products end to end: an HR platform, a fee-collection portal, an AI presentation generator, a mock-interview app, study tools for MCA and BCA students and more.
+
+I don't wait until I know a tool before starting. I pick the problem, read the manual on the way, and keep shipping in small steps.
+
+## Experience
+
+### Software Engineer (Jun 2025 – Present)
+
+Full-stack product team · B2B SaaS, Pune
+
+- Build full-stack features across Spring Boot services and React/TypeScript apps: REST APIs, database changes and the screens that use them.
+- Fixed a race condition between third-party webhook processing and internal database transactions using pessimistic row-level locking.
+- Redesigned multi-provider fallback scheduling so secondary providers are used only after the primary search is exhausted, removing duplicate scheduling.
+- Applied the Strategy pattern to OTP generation and extended an OAuth2 / AWS Cognito login flow to handle identity-provider challenges.
+- Added PostgreSQL migrations, S3 presigned-URL uploads and automated tests; integrated a payment gateway into a patient payment flow.
+- Investigate and fix production issues with senior developers and architects in an Agile team (Jira, GitHub, Bitbucket).
+
+### Software Engineer Intern (Jan 2025 – Apr 2025)
+
+Data engineering, Pune
+
+- Built data pipelines with Apache Spark and Azure Data Factory.
+- Wrote ETL workflows moving large datasets between AWS S3 and Azure Blob Storage.
+
+## Education
+
+- Master of Computer Applications (MCA), Pratibha Institute of Business Management, Pune, 2026 – present
+- B.Sc. Computer Science, Dr. D. Y. Patil Science and Computer Science College, Pune, 2022 – 2025
+
+## Skills
+
+- Backend: Java, Spring Boot, Spring Security, REST APIs, JPA / Hibernate, Node.js, Hono, Python, Flask
+- Frontend: React, TypeScript, JavaScript, Vite, Tailwind CSS, React Router, TanStack Query, MUI
+- Mobile: React Native, Expo, SQLite, PWA
+- Data: PostgreSQL, SQL, Drizzle ORM, Flyway, SQLite, Apache Spark
+- Cloud & DevOps: AWS S3, AWS Cognito, Azure Data Factory, Cloudflare Workers, Netlify, GitHub Actions, GitHub Pages, Docker
+- AI: Google Gemini API, Structured AI output, AI coding agents, Prompt design
+- Testing: JaCoCo, Testcontainers, Vitest, Playwright, pytest, Selenium, Cypress
+- Ways of working: Agile / Scrum, Code reviews, Design patterns, Debugging production issues, Data modelling, Concurrency
+
+## Projects
+
+### 2AM Notes Pro
+
+> A private study portal for MCA, BCA and MBA students (SPPU) — notes, past papers, references and official syllabi from Google Drive, with a reader, read-aloud and search.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Live
+- Role: Solo developer (and content writer)
+- Built with: React, Vite, Tailwind, Google Apps Script, Google Drive, Mermaid, Playwright, GitHub Actions
+- Type: Web apps
+
+- [Live site](https://ritesh-dhekane.github.io/2am-notes-pro/)
+- [Demo](https://ritesh-dhekane.github.io/media/demos/2am-notes-pro.mp4)
+
+Problem: Study material for my class was scattered across WhatsApp groups and Drive links, and hard to read on a phone.
+
+- Google sign-in; content lives in a **private Google Drive** and is served only through an Apps Script backend that verifies who's asking and issues its own 7-day sessions — the browser never touches Drive directly.
+- Visitors see every semester's subjects locked; after sign-in, students pick their semester and electives, saved with their Google account so they follow them to any device.
+- Dashboard (continue reading with progress, saved files, recent additions), subjects with notes by unit, past papers newest first and references, a past-paper archive by exam year, and search across every file (`Ctrl K`).
+- Reader for Markdown notes with an outline, exam-tip callouts, code highlighting and diagrams (Mermaid); read-aloud that highlights the sentence being spoken; PDFs, images, Word, Excel and PowerPoint files rendered in the browser.
+- Every official SPPU syllabus, refreshed by a weekly Playwright scraper that opens an issue for review, mirrored in Drive so the university's file links never reach the browser.
+- Four themes, reading settings, install-as-app; consent-based access logging and privacy-safe analytics.
+- Releases only through a reviewed pull request from `dev` to `prod`, with lint, build and backend checks on every PR.
+
+### Swakardo
+
+> A digital business card, one QR scan to call, WhatsApp or save the contact.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Live
+- Role: Solo developer
+- Built with: React, TypeScript, Vite, MUI, Cloudflare Workers, Hono, D1, R2, Vitest
+- Type: SaaS, Web apps
+
+- [Project page](https://ritesh-dhekane.github.io/work/swakardo)
+- [Live site](https://swakardo.pages.dev/)
+- [Demo](https://swakardo.pages.dev/demo)
+
+Problem: A printed business card can't be tapped; the person holding it still has to type the number, find the WhatsApp chat and save the contact by hand.
+
+#### The problem
+
+A printed business card can't be tapped. Whoever holds it still has to type the number, find the WhatsApp
+chat and save the contact by hand. Swakardo puts all of that behind one scan.
+
+#### What I built
+
+Swakardo is a digital business card and business page. Scan the QR on a printed card and a fast mobile
+profile opens, with buttons to call, message on WhatsApp, email, open the map, follow social links and save
+the contact as a vCard. It started as the card viewer inside my RD Platforms monorepo and became its own
+product with a name, a repo and a live site at swakardo.pages.dev.
+
+It has three parts: the public card page, a customer portal where owners build and manage their cards with
+a live preview and upload their own images, and a separate admin portal. There are 134 card designs,
+including 112 original themes in 11 groups, with six card layouts and owner customising for colours, font,
+motion and background.
+
+#### How it works
+
+- **Cloudflare, end to end.** The front ends run on Cloudflare Pages. The API is a Cloudflare Worker built
+  with Hono, with D1 for data and R2 for images. The stack is built to stay on free tiers.
+- **Sign in with Google, then its own sessions.** The API issues random session tokens and stores only
+  their SHA-256 hash.
+- **Privacy by design.** Views, clicks and saves are counted without storing any IP address or user agent.
+- **A card page made for sharing.** The page is rendered on the server so it opens fast and WhatsApp and
+  search engines get each card's title, description and preview image.
+- **Monorepo.** The public app, the API and a shared package (card types, vCard, QR, WhatsApp link) live
+  together, and typecheck, lint, format check, tests and build run before every pull request.
+
+#### Interesting parts
+
+- **Cost guard.** R2 is the only part that could ever bill, so the Worker enforces every upload limit on
+  the server: images only, checked by content and not just the header, 300 KB each, a per-user cap on
+  stored images and uploads per day, and a ceiling on total storage below R2's free tier.
+- **Plans from day one.** Users carry a plan, features are checked on the server, and admins can switch
+  features per plan, so paid tiers can be turned on later without a rebuild. Payments are built around UPI
+  with manual approval and are switched off until a UPI ID is set.
+- **Admin with an audit trail.** Admins are checked by email on the server, can list users and cards and
+  suspend a card, and every admin call is written to an audit log.
+- **Schema changes as migrations.** The database changes only through numbered D1 migration files, which a
+  GitHub Action applies before the Worker is deployed.
+- **Learn it in the app.** A `/demo` tour walks a new customer or admin through the screens.
+
+#### What I learned
+
+Building for a free-tier ceiling shapes everything: limits belong on the server, billing risk is a design
+constraint, and a shared card is only as good as its link preview. Swakardo is live and still growing; the
+repo is private, so there is no code link, but the site is open for anyone to try.
+
+### Streakline
+
+> A beautiful page of anyone's public GitHub activity — heatmap, streaks, languages and top repos.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Live
+- Role: Solo developer
+- Built with: React, TypeScript, Vite, Tailwind, Cloudflare Workers, D1, GitHub API, Vitest
+- Type: Web apps, Tools
+
+- [Project page](https://ritesh-dhekane.github.io/work/streakline)
+- [Live site](https://ritesh-dhekane.github.io/streakline/)
+
+Problem: GitHub profiles hide a developer's rhythm; there's no clean way to see someone's activity at a glance.
+
+#### The problem
+
+A GitHub profile shows a contribution graph and little else. I wanted a page that tells the story: streaks, yearly trends, languages, the projects someone contributes to.
+
+#### What I built
+
+Enter any GitHub username and get a clean page of their **public** activity: contribution heatmap, current and longest streaks, year-over-year change, pull-request merge rate, recent rhythm, languages, top repositories and outside contributions.
+
+#### How it works
+
+- Static React site on GitHub Pages with clean `/streakline/<username>` URLs through a 404 fallback.
+- GitHub Pages can't keep secrets, so data comes from a **Cloudflare Worker** that holds the GitHub credentials as a secret and returns shaped JSON.
+- Authenticates as a **GitHub App with no permissions**, so it can only ever read public data.
+- Responses cached for about 6 hours; a D1 database limits lookups per visitor per day; clear error states (not found, rate limited, GitHub down).
+- Vitest tests for the calculations and the Worker with recorded GitHub responses.
+
+#### Interesting parts
+
+- Honest numbers only: every stat is computed from real data, nothing decorative or invented.
+
+#### What I learned
+
+How to keep a fully static site useful with a tiny serverless API, and how to design around rate limits instead of hitting them.
+
+### Resume Builder
+
+> Pick a template, fill a form, watch a live A4 preview, export a PDF.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Live
+- Role: Solo developer
+- Built with: JavaScript, Vite, html2canvas, html2pdf.js, GitHub Actions
+- Type: Web apps, Tools
+
+- [Live site](https://ritesh-dhekane.github.io/resume-builder/)
+
+Problem: Resume tools either lock you into one design or hide the PDF behind sign-ups.
+
+- Five templates (including Jake's Resume), a structured form and a **live A4 preview**; export as image or PDF.
+- Fully client-side: nothing is uploaded; saves fall back to the browser and a JSON download.
+- Also my own resume workspace: saved versions and an archive of past PDFs.
+- Privacy-safe analytics (events only, never resume content); deployed with GitHub Actions to GitHub Pages.
+
+### md2jira
+
+> Write a project plan in Markdown and create every Jira epic and ticket in one go.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Open source
+- Role: Solo developer
+- Built with: Node.js, Jira Cloud REST API, GitHub Pages
+- Type: Open source, Tools
+
+- [Project page](https://ritesh-dhekane.github.io/work/md2jira)
+- [Live site](https://ritesh-dhekane.github.io/md2jira/)
+- [Source code](https://github.com/Ritesh-Dhekane/md2jira)
+
+Problem: Typing dozens of epics and tickets into Jira by hand is slow, and the plan ends up living in two places.
+
+#### The problem
+
+Planning a project in Jira means typing the same thing twice: once in a plan you can read and discuss, and
+again as dozens of epics and tickets, one form at a time. The plan and the board drift apart, and nobody
+wants to retype ninety tickets after a planning session.
+
+#### What I built
+
+md2jira is a small command-line tool that turns a Markdown plan into Jira Cloud issues. Headings become
+epics, bullets become tickets, `(M)` sizes become story points, and `AC:` lines become acceptance criteria in
+the ticket description. You write the plan once, check it with a dry run, then create everything in one go.
+I built it for a real client plan and used it to create 90 issues from one file.
+
+#### How it works
+
+- **Plain Markdown in, Jira out.** A short parser reads `## Epic` sections and `- **Ticket (M).**` bullets,
+  with optional `AC:`, `Do:` and `Labels:` lines. Sections without tickets are skipped.
+- **Safe by default.** Without `--apply` it only prints what it would create. `--only "Epic"` and `--max 2`
+  let you try a couple of real issues first.
+- **Never duplicates.** Every created issue key goes into a state file, so running the same plan again
+  skips what already exists.
+- **Rich descriptions.** Jira's REST API v3 doesn't take Markdown, so acceptance criteria and steps are
+  converted to Atlassian Document Format (headed bullet lists).
+- **No dependencies.** About 260 lines of plain Node 22 (built-in `fetch` and `node --test`); the API token
+  is only read from the environment or a git-ignored `.env`.
+
+#### Interesting parts
+
+- Story points are a custom field whose ID differs per Jira site, and some spaces hide it from the create
+  screen. md2jira looks the field up by name, sends points with the new issue when it can, falls back to
+  setting them right after creation, and if Jira refuses both it still creates the tickets and tells you to
+  add the field and rerun with `--fix-points`.
+- Works with both team-managed and company-managed spaces by linking tickets to epics through the `parent`
+  field.
+- One folder per Jira project, each with its own plan, config and state file, so the same tool serves several
+  boards.
+
+#### What I learned
+
+How much friction a tiny tool can remove when it's careful: a dry run, a small first test and a state file
+make people comfortable pointing a script at a shared Jira board. The docs page shows a plan turning into
+Jira issues, and the code is open source under the MIT license.
+
+### pr2md
+
+> Read Bitbucket pull requests as Markdown, in the terminal or from a coding agent.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Open source
+- Role: Solo developer
+- Built with: Node.js, Bitbucket Cloud REST API, GitHub Pages
+- Type: Open source, Tools
+
+- [Project page](https://ritesh-dhekane.github.io/work/pr2md)
+- [Live site](https://ritesh-dhekane.github.io/pr2md/)
+- [Source code](https://github.com/Ritesh-Dhekane/pr2md)
+
+Problem: Knowing where your pull requests stand means opening each one to check approvals, builds, tasks and comments.
+
+#### The problem
+
+A pull request's status is spread over a web page: who approved it, whether the build passed, which tasks are
+open, which comments still need an answer. With several repos that's a lot of tabs, and a coding agent
+working in the terminal can't see any of it.
+
+#### What I built
+
+pr2md is a small command-line tool that reads pull requests from Bitbucket Cloud and prints them as Markdown.
+One command lists your open pull requests, another shows what is waiting for your review, and another prints
+the comment threads grouped by file and line. It's the sibling of [md2jira](https://ritesh-dhekane.github.io/work/md2jira), in the other
+direction, and I use it in my daily work.
+
+#### How it works
+
+- **`pr2md prs`** lists open pull requests with reviewers, comments and open tasks. `--mine` and
+  `--reviewing` narrow it to yours.
+- **`pr2md queue`** shows what you still have to review, oldest first.
+- **`pr2md show web 42`** prints one pull request: reviewers, builds, tasks and description, and whether each
+  build ran on the latest commit.
+- **`pr2md comments web 42 --unresolved`** prints only the threads that still need an answer.
+- **Made for agents too.** One line in a project's instructions lets Claude Code answer "which of my PRs still
+  need approval?" from the Markdown, or from `--json`.
+
+#### Interesting parts
+
+- **Read-only by design.** The one HTTP client refuses anything except GET before a request is made. No
+  command can approve, comment, merge or change anything.
+- **Careful with the token.** It's never sent to any host other than Bitbucket's API, even when a paging link
+  points elsewhere, and it's removed from error messages. The setup asks for read scopes only.
+- **Honest about limits.** Long lists stop after a few pages, and the output says when more exist. Rate limits
+  are retried after the wait Bitbucket asks for.
+- **No dependencies.** About 350 lines of plain Node 22, tested offline against sample API responses.
+
+#### What I learned
+
+Leaving things out can be the main feature. Because pr2md can't write, it's easy to trust it with a work
+account or hand it to an agent. The docs page has a prompt that lets your agent do the setup, and the code is open source under the MIT license.
+
+### Relay
+
+> A drop-in contact form for any website that opens WhatsApp or email with the message ready to send.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Live
+- Role: Solo developer
+- Built with: TypeScript, Web Components, Shadow DOM, Vite, Vitest, GitHub Pages
+- Type: Tools, Web apps
+
+- [Project page](https://ritesh-dhekane.github.io/work/relay)
+- [Live site](https://ritesh-dhekane.github.io/relay/)
+- [Demo](https://ritesh-dhekane.github.io/relay/demo/)
+
+Problem: Every project needs a contact or feedback form, and building one again each time (plus a server to receive it) is wasted work.
+
+#### The problem
+
+Every site I build needs a way for people to get in touch: a contact form on the portfolio, feedback in a
+study app, support for a tool. Each one usually means another form, another validation setup and often
+another server just to receive the messages.
+
+#### What I built
+
+Relay is one small script that adds a contact form to any site, in plain HTML or any framework. Visitors
+fill in a short form and Relay opens **WhatsApp** or their **email app** with a clean message ready to
+send. There's no server to run and nothing to pay for. A floating "Let's talk" button can open the form in
+a pop-up from any page. It's the form behind this portfolio's Contact page.
+
+#### How it works
+
+- Two custom elements, `<relay-form>` and `<relay-button>`, built as Web Components with Shadow DOM, so a
+  site's CSS can't break them. Everything ships as one 6 KB (gzipped) script.
+- Each site picks its fields and adds **flags** (where the message came from, and whether it's contact,
+  feedback or support), which arrive at the end of every message.
+- Every field is optional, but anything filled in is checked: phone numbers in the international E.164
+  format with per-country rules (India: 10 digits starting 6–9), emails with the same rule browsers use,
+  names in any language.
+- Themed through CSS variables and `::part()` hooks, so it can match any design. Here it uses the
+  portfolio's own colours, labels and buttons.
+
+#### Interesting parts
+
+- React 19 sets custom-element attributes as properties when a same-named property exists, so an internal
+  getter called `fields` broke the form in React. Relay now avoids naming internals after its attributes.
+- Accessible by default: real labels, errors announced and focused, a native `<dialog>` with focus
+  trapping and Escape to close.
+
+#### What I learned
+
+How far a careful, server-less design can go: for most small sites, opening WhatsApp with a well-formed
+message is simpler and more reliable than a backend, and the "send" stays in the visitor's hands.
+
+### Shree Ganesha Demo & Approval Portal
+
+> A client portal for a jewellery store — working demos, design approvals and decisions in one place.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Live
+- Role: Solo developer
+- Built with: React, Vite, JavaScript, GitHub Actions, GitHub Pages
+- Type: Web apps
+
+- [Live site](https://ritesh-dhekane.github.io/shreeganesha-demo-portal/)
+- [Source code](https://github.com/Ritesh-Dhekane/shreeganesha-demo-portal)
+
+Problem: Client design reviews get lost across chats and calls; nobody can point to what was approved and when.
+
+- One permanent link where the client sees **every demo version**, its status (under review, approved) and what it includes.
+- The first concept demo is a working jewellery storefront: product grid and categories, product details, a cart that survives a refresh, checkout validation and **WhatsApp checkout** that sends a formatted order message.
+- Approvals, decisions and production releases are recorded in the repository, so the history is never lost.
+- Deployed automatically to GitHub Pages on every push.
+
+### SlideCraft
+
+> Describe a deck in a chat and get a PowerPoint where every element is still editable.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Live
+- Role: Solo developer
+- Built with: React, TypeScript, Vite, Tailwind, Node.js, pptxgenjs, Zod, Gemini API
+- Type: AI, Web apps
+
+- [Project page](https://ritesh-dhekane.github.io/work/slidecraft)
+- [Live site](https://ritesh-dhekane.github.io/slidecraft/)
+
+Problem: AI slide tools give you pictures of slides or decks that fall apart the moment you edit them in PowerPoint.
+
+#### The problem
+
+Most AI presentation tools either export slide screenshots or messy files. You can't change a chart value or move a text box without rebuilding the slide.
+
+#### What I built
+
+A presentation generator:
+
+- Describe the deck in a chat; the AI writes a structured presentation.
+- See it as a live HTML preview.
+- Export a **.pptx where text, shapes, tables, charts and images are native PowerPoint objects** — never screenshots.
+- Works two ways: with coding agents that write decks as JSON files, or in the app with Gemini using **your own API key** (kept in your browser, with token usage and estimated cost shown).
+
+#### How it works
+
+- **Two-level schema:** the AI writes a small content schema (slide layout + title, bullets, table, chart data, notes). A deterministic layout engine and theme turn it into positioned elements on a 13.33 × 7.5 inch canvas.
+- Both renderers (HTML and PPTX) read only the positioned schema, so preview and export always match.
+- Zod validation with one repair pass for bad AI JSON; a CLI (`new`, `check`, `export`) and a small local server that pushes live updates.
+
+#### Interesting parts
+
+- Asking the model for content instead of coordinates gives consistent design and uses about **5–10× fewer tokens**.
+- Edits like "make slide 4 more visual" send only the affected slides, not the whole deck.
+
+#### What I learned
+
+With AI products, the schema is the product: get it small and strict, and both the AI and the renderers become simpler.
+
+### 2AM Notes
+
+> A public, Markdown-first exam notes site with search and an audio reader.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Live
+- Role: Solo developer
+- Built with: React, Vite, Tailwind, React Router, react-markdown, GitHub Pages
+- Type: Web apps
+
+- [Live site](https://ritesh-dhekane.github.io/2am-notes/)
+
+Problem: Last-night exam revision needs short, searchable notes, not 200-page PDFs.
+
+- Study content is kept separate from the app: source PDFs → processed Markdown → JSON indexes for navigation and search, with no backend.
+- Subject and unit navigation, local search, syntax highlighting, an audio reader and notification controls.
+- Deployed to GitHub Pages with GitHub Actions. Its successor is 2AM Notes Pro.
+
+### HRStack
+
+> Employee management for companies — from offer letter to payroll, in one app.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: In progress
+- Role: Solo developer (backend, frontend, data model)
+- Built with: Java 17, Spring Boot 3, Spring Security, PostgreSQL, React, TypeScript, AWS S3, Tesseract OCR
+- Type: SaaS, Web apps
+
+- [Project page](https://ritesh-dhekane.github.io/work/hrstack)
+- [Demo](https://ritesh-dhekane.github.io/media/demos/hrstack.mp4)
+
+Problem: Small companies run hiring, onboarding, attendance and payroll across emails, spreadsheets and paper files.
+
+#### The problem
+
+Growing companies handle the employee lifecycle in pieces: an offer letter in Word, approvals over email, onboarding documents on WhatsApp, attendance in a sheet, payroll somewhere else. Nothing is connected, and HR spends its time chasing files.
+
+#### What I built
+
+A multi-tenant SaaS where each company subscribes and manages the whole lifecycle in one place:
+
+- **Offer → approval → onboarding → active employee**, with documents collected and checked along the way.
+- **Attendance, leave and payroll** for active employees.
+- **Roles** for super admin, company admin, HR and employee, each seeing only what they should.
+- **Document field extraction** with OCR (Tesseract), so uploaded documents fill in details automatically.
+
+#### How it works
+
+- Spring Boot API with a controller → service → repository structure, DTOs, validation and one error format (`{ data, error }`).
+- **Tenant isolation at the row level:** every company-scoped table carries a `company_id`, and the company always comes from the signed-in user's token, never from request parameters.
+- **Stateless auth:** short-lived JWT access token in memory, refresh token in an httpOnly cookie, with a table to revoke refresh tokens.
+- React + TypeScript frontend with React Query; files in S3-compatible storage (MinIO locally, AWS S3 in production).
+- Decisions recorded as ADRs; schema, workflows and backlog kept in a separate "project OS" repo.
+
+#### Interesting parts
+
+- **A user is not an employee.** Separating the login identity from the HR record kept invitations, re-hiring and access changes simple.
+- **Soft deletes and UUIDs everywhere,** so nothing important is lost and IDs can't be guessed.
+
+#### What I learned
+
+Designing multi-tenancy from day one is much easier than adding it later, and writing decisions down (ADRs) saved me from re-arguing the same choices.
+
+### FeeProof
+
+> Collect fees by UPI or bank transfer — and verify every payment in one place, without a payment gateway.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: In progress
+- Role: Solo developer
+- Built with: React, TypeScript, Tailwind, Hono, Netlify Functions, Postgres (Neon), Drizzle ORM
+- Type: SaaS, Web apps
+
+- [Project page](https://ritesh-dhekane.github.io/work/feeproof)
+- [Demo](https://ritesh-dhekane.github.io/media/demos/feeproof.mp4)
+
+Problem: Institutes collecting fees by UPI or bank transfer match transaction IDs by hand and retype payer details into Excel.
+
+#### The problem
+
+I saw this during a course registration: payers sent money by UPI or bank transfer, then staff matched transaction IDs (UTRs) by hand against bank statements and typed everyone's details into Excel. Slow, error-prone, and nobody knew who had actually paid.
+
+#### What I built
+
+A portal any organisation can use, without signing up for a payment gateway:
+
+- **Payers register** for a course from a public link and pay by a **UPI QR** (amount and registration ID already filled in) or bank transfer.
+- They **upload proof**: the UTR plus a screenshot, which is resized in the browser before upload.
+- **The organisation verifies** each payment in one list and **exports** it, instead of retyping.
+- Payers get a private link to check their status; they don't need an account.
+
+#### How it works
+
+- React + TypeScript frontend; one Hono API running as a Netlify Function.
+- Postgres (Neon) with Drizzle ORM and migrations; local development and tests use an in-process Postgres (PGlite).
+- Every table carries the organisation's ID and every admin query is scoped to it (tenant isolation).
+- Screenshots live in a private blob store and are only served to that organisation's admins.
+- Money is stored as integer paise; spam on public forms is blocked with Cloudflare Turnstile.
+
+#### Interesting parts
+
+- **UPI QR per registration:** a UPI intent with the exact amount and the registration ID in the note, so matching becomes almost automatic. A bank account without a UPI ID still works through its NPCI address.
+- **Privacy by default:** payer data never goes to analytics, and the marketing-consent box is unticked by default.
+
+#### What I learned
+
+The simplest version of a "payment system" doesn't always need a payment gateway — it needs good proof and one place to check it.
+
+### RD Platforms
+
+> One codebase that powers many small-business websites — a salon, a restaurant, a 3D-printing shop.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: In progress
+- Role: Solo developer and architect
+- Built with: React, TypeScript, Vite, MUI, TanStack Query, Zod, Spring Boot, PostgreSQL, Flyway, pnpm workspaces
+- Type: Web apps, SaaS
+
+- [Project page](https://ritesh-dhekane.github.io/work/rdplatforms)
+- [Demo](https://ritesh-dhekane.github.io/media/demos/rdplatforms.mp4)
+
+Problem: Every small business needs a good website, but building and maintaining one per business doesn't scale.
+
+#### The problem
+
+A salon, a restaurant and a 3D-printing shop all need the same things online: who they are, what they offer, prices, photos, bookings or orders, and a way to contact them. Building a separate site for each means fixing the same bug ten times.
+
+#### What I built
+
+A multi-tenant website platform where **the difference between businesses is data, not code**:
+
+- A public **website** app that renders any business from its data (services, menu, products, gallery, hours, languages).
+- A **portal** for business owners and staff: bookings, staff, billing and analytics.
+- An **admin** console for the operator.
+- Bookings, contact and checkout all **fall back to WhatsApp**, so a business can start with zero backend.
+
+#### How it works
+
+- pnpm monorepo with shared packages; strict TypeScript, React Hook Form + Zod, TanStack Query.
+- A resolver picks the business from the URL query, the hostname or an environment fallback.
+- Services read from a data source that can be **static JSON or the Spring Boot API**, switched by configuration, so a site can go live before the backend exists.
+- Three backend tiers per deployment: WhatsApp hand-off, Google Apps Script, or the full API.
+- Spring Boot + PostgreSQL backend with Flyway migrations and Testcontainers tests; 16 architecture decision records.
+
+#### Interesting parts
+
+- **One rule kept it honest:** UI code never checks which business it is. If two businesses need different behaviour, that becomes a data field.
+- Bilingual support (Marathi and English) from the same components.
+
+#### What I learned
+
+Pushing differences into data made new businesses a configuration task instead of a development task.
+
+### PrepMate AI
+
+> AI mock interviews — hear the questions, type your answers, get honest feedback.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Complete
+- Role: Solo developer
+- Built with: Python, Flask, JavaScript, Google Gemini, edge-tts, pytest
+- Type: AI, Web apps
+
+- [Project page](https://ritesh-dhekane.github.io/work/prepmate)
+
+Problem: Students and junior developers rarely get to practise interviews and get specific feedback on their answers.
+
+#### The problem
+
+Practising interviews alone is hard: you don't know what a good answer looks like, and friends don't give detailed feedback. "Prepare. Practice. Perform." was the idea.
+
+#### What I built
+
+- Pick a role and hear **5 interview questions**, with each spoken word highlighted as it's read.
+- Type your answers.
+- Get **AI feedback** and a score per question, plus an overall score; the expected topics are shown only after you answer.
+- Motion that makes it feel alive: speaking waveform, word glow, an "analysing" sequence and a score reveal — with reduced-motion support.
+
+#### How it works
+
+- Flask serves the pages and one `/api/analyze` endpoint that calls Gemini server-side with **structured JSON output** and strict validation.
+- 40 questions (10 per role) in JSON; the interview state lives in the browser — no database, no accounts.
+- Question audio generated once with a text-to-speech library, with word timings for the highlight.
+- pytest for the backend and question data, plus headless-browser checks for the UI.
+
+#### What I learned
+
+Small, strict AI outputs (scores and short fields, validated) are far more reliable than asking a model for free text.
+
+### VendorFlow
+
+> One backend to manage products, stock and listings across Amazon, Flipkart and other marketplaces.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: In progress
+- Role: Solo developer
+- Built with: Java 21, Spring Boot 3.5, Amazon Selling Partner API, OpenAPI, Maven
+- Type: SaaS, Web apps
+
+- [Demo](https://ritesh-dhekane.github.io/media/demos/vendorflow.mp4)
+
+Problem: Sellers on several marketplaces update the same product and stock in every seller dashboard by hand.
+
+- Products, inventory and marketplace connections managed in one API, with a publish workflow that routes each product to the right marketplace integration.
+- **Real Amazon Selling Partner API integration:** reads live catalog items and the seller's own listings, and updates listing fields — no simulated responses.
+- Modular monolith with architecture decision records; single-client MVP designed so multi-tenancy can be added later.
+- OpenAPI docs and one error format across every endpoint.
+
+### StudentFlow
+
+> Online admissions — students apply step by step and upload documents; admins review and approve.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Complete
+- Role: Solo developer
+- Built with: Java 17, Spring Boot 3, Spring Security, JWT, MySQL, Flyway, MinIO, React, MUI, Docker
+- Type: Web apps
+
+- [Demo](https://ritesh-dhekane.github.io/media/demos/studentflow.mp4)
+
+Problem: College admissions still run on paper forms and photocopies of mark sheets.
+
+- **Step-by-step application:** personal details → education → documents, with the server enforcing step order, ownership and validation.
+- **Document upload** (mark sheets, certificates, photo, ID) to MinIO object storage, with type and size checks.
+- Final submission locks the application; an **admin review panel** with role-based APIs approves or rejects it.
+- Spring Boot + MySQL with Flyway migrations and JWT auth; React + MUI web portal; runs locally with Docker Compose.
+
+### LiftLog / LifeLogs
+
+> An offline-first fitness tracker for Android and iOS — weight, workouts, progress photos and charts, all on your phone.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: In progress
+- Role: Solo developer
+- Built with: React Native, Expo, TypeScript, SQLite, Zustand, React Native Skia, React, PWA
+- Type: Mobile, Web apps
+
+- [Live site](https://ritesh-dhekane.github.io/lifelogs-web/)
+- [Demo](https://ritesh-dhekane.github.io/lifelogs-web/?demo)
+
+Problem: Fitness apps want accounts and the cloud for data that should simply stay on your phone.
+
+- **LiftLog (mobile):** weight tracking, workout logging, progress photos, analytics and history — stored on the device in SQLite with numbered migrations, no backend; whole-database backup and restore.
+- Custom design system, React Native Skia charts, notifications; Android builds shared with a small group of testers.
+- **LifeLogs (web):** the next step — one installable web app that grows log by log (lifts, expenses, home), storing everything on the device with optional backup to the user's own Google Drive.
+
+### Selenium vs Cypress under network latency
+
+> An MCA research project measuring how two test frameworks behave when the network is slow.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Live
+- Role: Researcher and developer
+- Built with: Selenium, Cypress, Node.js, JavaScript, Google Apps Script
+- Type: Research, Tools
+
+- [Live site](https://ritesh-dhekane.github.io/selenium-vs-cypress-latency/)
+- [Source code](https://github.com/Ritesh-Dhekane/selenium-vs-cypress-latency)
+
+Problem: Teams pick a UI testing framework without data on how it copes with slow, real-world networks.
+
+- A local copy of a real app (2AM Notes Pro running its real Apps Script code) with the **same server-side delay** applied to every test suite.
+- Four suites plus Cypress retry variants; 300 real runs with the results published as a small website.
+- No invented numbers: every chart comes from the recorded runs.
+
+### Memory Pipelines
+
+> Years of photos and videos from every phone, sorted into one clean, de-duplicated library.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: In progress
+- Role: Solo developer
+- Built with: Python, SQLite, exiftool
+- Type: Tools
+
+- [Demo](https://ritesh-dhekane.github.io/media/demos/memory-pipelines.mp4)
+
+Problem: Family photos and videos sit scattered across old phones and folders, full of duplicates and with no order.
+
+**Work in progress — designed, being built.**
+
+- Copy photos and videos from any device into one inbox; a command-line tool works through it in small, safe chunks.
+- **Duplicates never reach the library:** every file is fingerprinted, and a copy you already have is only recorded, not stored again.
+- Files are filed by the date they were taken (`year / quarter / month / day`), with camera, location and source kept alongside — the originals are never changed.
+- Each chunk is copied, verified and committed on its own, so stopping halfway loses nothing.
+
+### Dev tools
+
+> Small tools I build when a task repeats — page checks, document readers, OCR, repo sync.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Open source
+- Role: Solo developer
+- Built with: Node.js, Python, Headless Chrome, Windows OCR, Mermaid
+- Type: Tools, Open source
+
+- [Demo](https://ritesh-dhekane.github.io/media/demos/dev-tools.mp4)
+- [Source code](https://github.com/Ritesh-Dhekane/python-tools)
+
+Problem: The same chores keep coming back: checking pages, reading big PDFs, syncing many repos.
+
+- **Page checker:** headless Chrome checks for accessibility, horizontal overflow, console errors and screenshots at phone sizes.
+- **Apps Script harness:** runs a Google Apps Script web app locally with fake Drive, Cache and Properties, so it can be tested without deploying.
+- **Document and image readers:** turn PDFs, Word and PowerPoint files into compact text, and read screenshots with the OCR built into Windows.
+- **Mermaid checker, repo sync, GitHub run waiter** and more — each one written the second time a chore came up. (Some live in a private repo.)
+
+### Campusly
+
+> A college ERP where teachers publish notes against the syllabus, with attendance, placements and fees in one place.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: In progress
+- Role: Solo developer
+- Built with: React, TypeScript, Vite, Cloudflare Workers, Hono, D1, R2, Queues, Terraform, PWA
+- Type: SaaS, Web apps
+
+- [Project page](https://ritesh-dhekane.github.io/work/campusly)
+- [Demo](https://ritesh-dhekane.github.io/media/demos/campusly.mp4)
+
+Problem: Colleges run on a patchwork of registers, spreadsheets and WhatsApp groups, and students never know which notes, notices or deadlines are meant for their class.
+
+#### The problem
+
+Most colleges run on a mix of registers, spreadsheets, WhatsApp groups and an old ERP that staff avoid.
+Teachers type the same information in three places, students miss notices meant for them, and the HOD
+learns about low attendance or a lagging syllabus at the end of the term, when it is too late to act.
+
+Campusly started from a HOD's feedback after a demo of 2AM Notes Pro: notes are useful, but a college wants
+its **own teachers** to write them, against its own syllabus, inside the tool they already use every day.
+
+#### What I built
+
+One web app for the whole academic year, built around the people who do the work: teachers, students,
+parents, HODs, the college admin and the placement officer. It works on a phone as well as a laptop, in light
+and dark mode, and installs like an app.
+
+- **Teachers:** their timetable, a lecture plan tied to the syllabus, notes against each syllabus point,
+  attendance in a few taps, assignments, marks, practicals and mini-projects.
+- **Students:** today's lectures, what is due, attendance and marks (if the college allows it), notes and
+  assignments for their class only, events and placement drives they are eligible for.
+- **HOD and college admin:** syllabus coverage, attendance and marks analytics per class and subject, exam
+  scheduling, people and academic structure, college branding, and an audit log of every important change.
+- **Placement officer:** drives with eligibility rules, students' résumés and public GitHub links (with
+  consent), a transparent rule-based score, shortlists and CSV export.
+- **Running a college:** leave requests, fees and receipts, library, hostel and a read-only parent view.
+
+#### How it works
+
+- **Cloudflare, one Worker per environment.** A Hono API and the React single-page app ship together from
+  one Worker, with D1 for data, R2 for files and Queues for background jobs such as notifications.
+- **Monorepo.** API, web app and shared types live in one pnpm workspace; typecheck, lint, format check,
+  tests and build all run before a change goes in.
+- **Roles, not screens.** Permissions are role assignments scoped to a college, department and class, so one
+  person can be both college admin and HOD, and a visiting teacher can switch between colleges.
+- **Installable.** A service worker keeps the timetable and notes available offline, and web push delivers
+  notices to the phone.
+
+#### Interesting parts
+
+- **Multi-tenant from day one.** Organization → college → department → class. Every row carries its
+  organization and college, and every query goes through a scoped helper, so one college can never read
+  another's data.
+- **A way out of the shared database.** A tenant export script writes one organization's rows as ordered
+  inserts, and Terraform describes a per-organization setup, so a large customer can move to its own
+  database without changing the app.
+- **Right audience by default.** Every notice, note and assignment reaches only the classes it targets, and
+  notifications fan out in batches so large audiences stay inside D1's query limits.
+- **Transparent placement scores.** The score shows its breakdown and tips instead of a black-box ranking.
+- **A demo college anyone can try.** One-click logins for each role, with the demo data rebuilt every night.
+
+#### What I learned
+
+The hard part of an ERP isn't any single screen, it's who may see what. Settling tenancy and roles first gave
+every later module (fees, library, hostel, placements) the same foundation to build on. Campusly is
+still in development and not public yet; the source is private.
+
+### Clickpool
+
+> One shared photo gallery for an event — guests scan a QR and drop their photos into the host's own Google Drive.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: In progress
+- Role: Solo developer
+- Built with: React, TypeScript, Vite, PWA, Cloudflare Workers, Hono, D1, Google Drive API
+- Type: Web apps
+
+- [Project page](https://ritesh-dhekane.github.io/work/clickpool)
+- [Live site](https://ritesh-dhekane.github.io/clickpool/)
+
+Problem: After a wedding, trip or college fest, everyone's photos stay scattered across phones and chat groups, and nobody ends up with the full set.
+
+#### The problem
+
+After a wedding, a trip or a college fest, everyone's photos stay on their own phones. They get shared in
+pieces across chat groups, compressed along the way, and nobody ends up with the full set. Shared-album apps
+fix that, but they want an account from every guest and charge for the storage.
+
+#### What I built
+
+Clickpool is one shared gallery per event. The host signs in with Google and creates the event; guests scan
+a QR code or open an invite link, join with a name, and upload straight from their phones. Everything lands
+in a folder in the **host's own Google Drive**, so there is no storage bill and the host keeps the originals.
+
+The gallery reads like a feed: thumbnails, sub-albums, a timeline built from each photo's EXIF time, a
+slideshow, likes and highlights, and downloads of single photos or the whole album.
+
+#### How it works
+
+- **React front end on GitHub Pages, API on a Cloudflare Worker.** The API is built with Hono and keeps
+  events, guests and photo records in D1, with numbered migrations.
+- **Least access to Google.** The app asks only for the `drive.file` scope, so it can see the files it
+  created and nothing else in the host's Drive. The host's refresh token is encrypted at rest (AES-GCM).
+- **Uploads skip the server.** The Worker opens a resumable Drive upload session with the host's token and
+  hands the URL to the guest's phone, which uploads the photo directly to Drive. Large files and patchy
+  mobile networks survive, and the Worker never carries the bytes.
+- **Tested against real migrations.** Route tests run on a SQLite test database built from the same
+  migrations, alongside tests for the upload, queue, zip and slideshow logic.
+
+#### Interesting parts
+
+- **The host stays in control.** Guests can be approved, given roles or revoked; photos can be moderated;
+  uploads open and close with an event window. If the host disconnects Google, the event turns read-only and
+  the files simply stay in their Drive.
+- **Duplicates kept once.** Each upload is hashed, so the same photo sent twice is stored once.
+- **"My photos" without a face database.** On-device face matching finds a guest's own pictures. The face
+  fingerprint stays in the guest's browser for that event, never reaches the server, and "Forget me" erases
+  it.
+- **Downloads in the browser.** The whole album is zipped on the guest's device in parts, so downloads
+  never pass through the server.
+
+#### What I learned
+
+Letting the user's own storage do the heavy lifting changes the whole design: costs drop to almost nothing,
+privacy gets simpler, and the server's job shrinks to handing out permissions. The app is built and its
+front end is live; the API goes live once its Cloudflare and Google setup is done. The source is private.
+
+### TestFlare
+
+> Internal Android build distribution for teams — upload a build, testers install it from a store-style page with a QR.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: In progress
+- Role: Solo developer
+- Built with: React, TypeScript, Vite, Cloudflare Workers, Hono, D1, R2, KV, Turnstile
+- Type: SaaS, Open source
+
+- [Demo](https://ritesh-dhekane.github.io/media/demos/testflare.mp4)
+- [Source code](https://github.com/Ritesh-Dhekane/testflare)
+
+Problem: Microsoft App Center shut down in 2025, leaving teams without a simple way to get test builds onto testers' phones.
+
+**In progress — open source (MIT).**
+
+- Grew out of Internal Playstore, rebuilt from scratch as a multi-company SaaS.
+- Sign-up with email and password or Google, with email verification by OTP or link and a Turnstile bot check.
+- Companies get a subscription and access tokens (like IAM keys) for every upload path.
+- Coming next: uploads from the web, CI, a CLI and a Google Drive folder; Play Store-style build pages with version, size and "What's new"; public or invite-only apps.
+- APKs are stored in R2, so there are no egress fees.
+
+### GearShelf
+
+> A storefront for creators who share affiliate links — a page per product, every link tagged by where it was shared, every click counted.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: In progress
+- Role: Solo developer
+- Built with: Astro, TypeScript, Cloudflare Workers, D1, R2, Docker, GitHub Pages
+- Type: SaaS, Open source
+
+- [Live site](https://gearshelf.github.io/www/)
+- [Source code](https://github.com/Gearshelf/starter)
+
+Problem: Creators paste the same affiliate links under every reel and video, but can't tell which post actually sent the buyers.
+
+**In progress: the demo store and the open-source starter are live; the hosted version isn't launched yet.**
+
+- **Try it:** five demo stores for made-up creators (tech, gaming, home, fitness, fashion), each with its own look and layout, all built from the same open-source starter with only a settings file changed.
+- **Open-source starter (MIT):** a static store with products as JSON in the repo, a GitHub Pages deploy for forks, optional privacy-friendly analytics, and an assistant skill to manage the store.
+- **Full platform (private, in development):** multi-tenant stores on Cloudflare Workers with D1 and R2, with sub-domains, custom domains and sign-up.
+- **Tracking that creators can use:** buy buttons go through tracked redirects to Amazon and Flipkart; each reel gets its own source tag and a short link with a QR code; Android links open straight in the shopping app.
+- **Admin and analytics:** products, categories, kits, images, share links and themes; views and clicks by day, source, product, merchant and in-app browser.
+- **Housekeeping:** a nightly dead-link checker and end-to-end tests that keep each store's data separate.
+
+## Lab
+
+- [MacBuy](https://ritesh-dhekane.github.io/lab/macbuy/): MacBook refurbished buying companion: price reference, deal evaluator and market-day offer tracker (offline, INR).
+- [Laptop Inspector](https://ritesh-dhekane.github.io/lab/laptop-inspector/): Check a used laptop before buying: keyboard, screen, webcam, mic and speaker tests, a guided checklist and a price check. A Windows script adds battery, disk and crash-history diagnostics.
+
+## Contact
+
+- [Contact page](https://ritesh-dhekane.github.io/contact): message form
+- [Email](mailto:ritesh.dhekane@outlook.com): ritesh.dhekane@outlook.com
+- [LinkedIn](https://www.linkedin.com/in/riteshdhekane): profile
+- [GitHub](https://github.com/Ritesh-Dhekane): code
+- [Résumé](https://ritesh-dhekane.github.io/resume-builder/#/ritesh): experience and education
