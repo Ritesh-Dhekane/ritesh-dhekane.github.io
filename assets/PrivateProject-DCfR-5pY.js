@@ -1,4 +1,4 @@
-import{c as e,g as t,o as n,u as r}from"./index-B9iCo1Qk.js";import{t as i}from"./Gate-Btjuz5qm.js";import{t as a}from"./clients-DM7aKYyn.js";import{t as o}from"./fun-B4tLBdET.js";import{t as s}from"./ProjectView-CfTl-WjA.js";var c={fun:{"aaj-kay-banvu":`## What it is
+import{c as e,g as t,n,u as r}from"./index-Cg2bbj7h.js";import{t as i}from"./Gate-C83M0Kxy.js";import{t as a}from"./clients-_8q8szSW.js";import{t as o}from"./fun-XF8G1IgS.js";import{t as s}from"./ProjectView-DyYHW8fy.js";var c={fun:{"aaj-kay-banvu":`## What it is
 
 A small Marathi web app that answers the daily question of what to cook. It suggests two meals a day, keeping fasts and festivals in mind.
 
