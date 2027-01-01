@@ -33,6 +33,8 @@ Give me a problem — a business website, a SaaS product, an AI tool or somethin
 - [Clickpool](https://ritesh-dhekane.github.io/work/clickpool.md): One shared photo gallery for an event — guests scan a QR and drop their photos into the host's own Google Drive.
 - [TestFlare](https://github.com/Ritesh-Dhekane/testflare): Internal Android build distribution for teams — upload a build, testers install it from a store-style page with a QR.
 - [GearShelf](https://gearshelf.github.io/www/): A storefront for creators who share affiliate links — a page per product, every link tagged by where it was shared, every click counted.
+- [Kasrat Club](https://ritesh-dhekane.github.io/work/kasrat-club.md): Gym website, member login and a system for registrations, payments and renewals. Demo for an invented gym.
+- [Rojnishi](https://ritesh-dhekane.github.io/work/rojnishi.md): An open source daily tracker for food, gym, cardio, tasks, notes and spending. Your diary stays on your device.
 
 ## Lab
 
