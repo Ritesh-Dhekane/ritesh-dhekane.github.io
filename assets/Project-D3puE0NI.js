@@ -1,1 +1,0 @@
-import{c as e,f as t,g as n,h as r,n as i,p as a,u as o}from"./index-Cg2bbj7h.js";import{t as s}from"./ProjectView-DyYHW8fy.js";var c=o();function l(){let{slug:o}=n(),l=t(o);return e(),l?l.page?(0,c.jsx)(s,{project:l,list:a.filter(e=>e.page),base:`/work`,section:`Work`}):(0,c.jsx)(r,{to:`/work#${l.slug}`,replace:!0}):(0,c.jsx)(i,{})}export{l as default};
