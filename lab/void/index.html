@@ -43,6 +43,11 @@ input:focus,textarea:focus{border-color:#fff}
 .ic button.sel{border-color:#fff}
 .bar{display:flex;justify-content:space-between;margin-top:auto}
 .bar button{width:56px;padding:14px;aspect-ratio:auto;height:56px}
+#sheet{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#666 transparent}
+#sheet>*{flex:none;width:100%;max-width:520px;margin-inline:auto}
+html:has(#sheet.on,#note.on){overflow:hidden}
+/* Short window (laptop zoomed in): the hint and Edit button follow the icons instead of covering them. */
+@media(max-height:540px){#hint,#tools{position:static;margin:12px auto}#grid{padding-bottom:0}}
 </style>
 </head>
 <body>
