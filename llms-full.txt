@@ -60,10 +60,17 @@ Data engineering, Pune
 - Built with: React, Vite, Tailwind, Google Apps Script, Google Drive, Mermaid, Playwright, GitHub Actions
 - Type: Web apps
 
+- [Project page](https://ritesh-dhekane.github.io/work/2am-notes-pro)
 - [Live site](https://ritesh-dhekane.github.io/2am-notes-pro/)
 - [Demo](https://ritesh-dhekane.github.io/media/demos/2am-notes-pro.mp4)
 
 Problem: Study material for my class was scattered across WhatsApp groups and Drive links, and hard to read on a phone.
+
+#### The problem
+
+Study material for my class was scattered across WhatsApp groups and Drive links, and hard to read on a phone.
+
+#### What I built
 
 - Google sign-in; content lives in a **private Google Drive** and is served only through an Apps Script backend that verifies who's asking and issues its own 7-day sessions — the browser never touches Drive directly.
 - Visitors see every semester's subjects locked; after sign-in, students pick their semester and electives, saved with their Google account so they follow them to any device.
@@ -187,9 +194,16 @@ How to keep a fully static site useful with a tiny serverless API, and how to de
 - Built with: JavaScript, Vite, html2canvas, html2pdf.js, GitHub Actions
 - Type: Web apps, Tools
 
+- [Project page](https://ritesh-dhekane.github.io/work/resume-builder)
 - [Live site](https://ritesh-dhekane.github.io/resume-builder/)
 
 Problem: Resume tools either lock you into one design or hide the PDF behind sign-ups.
+
+#### The problem
+
+Resume tools either lock you into one design or hide the PDF behind sign-ups.
+
+#### What I built
 
 - Five templates (including Jake's Resume), a structured form and a **live A4 preview**; export as image or PDF.
 - Fully client-side: nothing is uploaded; saves fall back to the browser and a JSON download.
@@ -373,10 +387,17 @@ message is simpler and more reliable than a backend, and the "send" stays in the
 - Built with: React, Vite, JavaScript, GitHub Actions, GitHub Pages
 - Type: Web apps
 
+- [Project page](https://ritesh-dhekane.github.io/work/shreeganesha-demo-portal)
 - [Live site](https://ritesh-dhekane.github.io/shreeganesha-demo-portal/)
 - [Source code](https://github.com/Ritesh-Dhekane/shreeganesha-demo-portal)
 
 Problem: Client design reviews get lost across chats and calls; nobody can point to what was approved and when.
+
+#### The problem
+
+Client design reviews get lost across chats and calls; nobody can point to what was approved and when.
+
+#### What I built
 
 - One permanent link where the client sees **every demo version**, its status (under review, approved) and what it includes.
 - The first concept demo is a working jewellery storefront: product grid and categories, product details, a cart that survives a refresh, checkout validation and **WhatsApp checkout** that sends a formatted order message.
@@ -436,9 +457,16 @@ With AI products, the schema is the product: get it small and strict, and both t
 - Built with: React, Vite, Tailwind, React Router, react-markdown, GitHub Pages
 - Type: Web apps
 
+- [Project page](https://ritesh-dhekane.github.io/work/2am-notes)
 - [Live site](https://ritesh-dhekane.github.io/2am-notes/)
 
 Problem: Last-night exam revision needs short, searchable notes, not 200-page PDFs.
+
+#### The problem
+
+Last-night exam revision needs short, searchable notes, not 200-page PDFs.
+
+#### What I built
 
 - Study content is kept separate from the app: source PDFs → processed Markdown → JSON indexes for navigation and search, with no backend.
 - Subject and unit navigation, local search, syntax highlighting, an audio reader and notification controls.
@@ -625,9 +653,16 @@ Small, strict AI outputs (scores and short fields, validated) are far more relia
 - Built with: Java 21, Spring Boot 3.5, Amazon Selling Partner API, OpenAPI, Maven
 - Type: SaaS, Web apps
 
+- [Project page](https://ritesh-dhekane.github.io/work/vendorflow)
 - [Demo](https://ritesh-dhekane.github.io/media/demos/vendorflow.mp4)
 
 Problem: Sellers on several marketplaces update the same product and stock in every seller dashboard by hand.
+
+#### The problem
+
+Sellers on several marketplaces update the same product and stock in every seller dashboard by hand.
+
+#### What I built
 
 - Products, inventory and marketplace connections managed in one API, with a publish workflow that routes each product to the right marketplace integration.
 - **Real Amazon Selling Partner API integration:** reads live catalog items and the seller's own listings, and updates listing fields — no simulated responses.
@@ -644,9 +679,16 @@ Problem: Sellers on several marketplaces update the same product and stock in ev
 - Built with: Java 17, Spring Boot 3, Spring Security, JWT, MySQL, Flyway, MinIO, React, MUI, Docker
 - Type: Web apps
 
+- [Project page](https://ritesh-dhekane.github.io/work/studentflow)
 - [Demo](https://ritesh-dhekane.github.io/media/demos/studentflow.mp4)
 
 Problem: College admissions still run on paper forms and photocopies of mark sheets.
+
+#### The problem
+
+College admissions still run on paper forms and photocopies of mark sheets.
+
+#### What I built
 
 - **Step-by-step application:** personal details → education → documents, with the server enforcing step order, ownership and validation.
 - **Document upload** (mark sheets, certificates, photo, ID) to MinIO object storage, with type and size checks.
@@ -663,10 +705,17 @@ Problem: College admissions still run on paper forms and photocopies of mark she
 - Built with: React Native, Expo, TypeScript, SQLite, Zustand, React Native Skia, React, PWA
 - Type: Mobile, Web apps
 
+- [Project page](https://ritesh-dhekane.github.io/work/liftlog)
 - [Live site](https://ritesh-dhekane.github.io/lifelogs-web/)
 - [Demo](https://ritesh-dhekane.github.io/lifelogs-web/?demo)
 
 Problem: Fitness apps want accounts and the cloud for data that should simply stay on your phone.
+
+#### The problem
+
+Fitness apps want accounts and the cloud for data that should simply stay on your phone.
+
+#### What I built
 
 - **LiftLog (mobile):** weight tracking, workout logging, progress photos, analytics and history — stored on the device in SQLite with numbered migrations, no backend; whole-database backup and restore.
 - Custom design system, React Native Skia charts, notifications; Android builds shared with a small group of testers.
@@ -682,10 +731,17 @@ Problem: Fitness apps want accounts and the cloud for data that should simply st
 - Built with: Selenium, Cypress, Node.js, JavaScript, Google Apps Script
 - Type: Research, Tools
 
+- [Project page](https://ritesh-dhekane.github.io/work/selenium-vs-cypress)
 - [Live site](https://ritesh-dhekane.github.io/selenium-vs-cypress-latency/)
 - [Source code](https://github.com/Ritesh-Dhekane/selenium-vs-cypress-latency)
 
 Problem: Teams pick a UI testing framework without data on how it copes with slow, real-world networks.
+
+#### The problem
+
+Teams pick a UI testing framework without data on how it copes with slow, real-world networks.
+
+#### What I built
 
 - A local copy of a real app (2AM Notes Pro running its real Apps Script code) with the **same server-side delay** applied to every test suite.
 - Four suites plus Cypress retry variants; 300 real runs with the results published as a small website.
@@ -701,11 +757,18 @@ Problem: Teams pick a UI testing framework without data on how it copes with slo
 - Built with: Python, SQLite, exiftool
 - Type: Tools
 
+- [Project page](https://ritesh-dhekane.github.io/work/memory-pipelines)
 - [Demo](https://ritesh-dhekane.github.io/media/demos/memory-pipelines.mp4)
 
 Problem: Family photos and videos sit scattered across old phones and folders, full of duplicates and with no order.
 
 **Work in progress — designed, being built.**
+
+#### The problem
+
+Family photos and videos sit scattered across old phones and folders, full of duplicates and with no order.
+
+#### What I built
 
 - Copy photos and videos from any device into one inbox; a command-line tool works through it in small, safe chunks.
 - **Duplicates never reach the library:** every file is fingerprinted, and a copy you already have is only recorded, not stored again.
@@ -722,10 +785,17 @@ Problem: Family photos and videos sit scattered across old phones and folders, f
 - Built with: Node.js, Python, Headless Chrome, Windows OCR, Mermaid
 - Type: Tools, Open source
 
+- [Project page](https://ritesh-dhekane.github.io/work/dev-tools)
 - [Demo](https://ritesh-dhekane.github.io/media/demos/dev-tools.mp4)
 - [Source code](https://github.com/Ritesh-Dhekane/python-tools)
 
 Problem: The same chores keep coming back: checking pages, reading big PDFs, syncing many repos.
+
+#### The problem
+
+The same chores keep coming back: checking pages, reading big PDFs, syncing many repos.
+
+#### What I built
 
 - **Page checker:** headless Chrome checks for accessibility, horizontal overflow, console errors and screenshots at phone sizes.
 - **Apps Script harness:** runs a Google Apps Script web app locally with fake Drive, Cache and Properties, so it can be tested without deploying.
@@ -872,18 +942,25 @@ front end is live; the API goes live once its Cloudflare and Google setup is don
 - Built with: React, TypeScript, Vite, Cloudflare Workers, Hono, D1, R2, KV, Turnstile
 - Type: SaaS, Open source
 
+- [Project page](https://ritesh-dhekane.github.io/work/testflare)
 - [Demo](https://ritesh-dhekane.github.io/media/demos/testflare.mp4)
 - [Source code](https://github.com/Ritesh-Dhekane/testflare)
 
 Problem: Microsoft App Center shut down in 2025, leaving teams without a simple way to get test builds onto testers' phones.
 
-**In progress — open source (MIT).**
+**In progress: open source (MIT), not launched yet.**
 
-- Grew out of Internal Playstore, rebuilt from scratch as a multi-company SaaS.
-- Sign-up with email and password or Google, with email verification by OTP or link and a Turnstile bot check.
-- Companies get a subscription and access tokens (like IAM keys) for every upload path.
-- Coming next: uploads from the web, CI, a CLI and a Google Drive folder; Play Store-style build pages with version, size and "What's new"; public or invite-only apps.
-- APKs are stored in R2, so there are no egress fees.
+#### The problem
+
+Microsoft App Center shut down in 2025, leaving teams without a simple way to get test builds onto testers' phones.
+
+#### What I built
+
+- **For teams:** a company signs up, adds its apps and uploads builds from the browser, a build pipeline or the command line.
+- **For testers:** a store-style page with the version, size and "What's new", and a QR code to install it. Apps can be public or open only to invited testers.
+- **Channels:** separate Dev, QA and Release builds of the same app.
+- **Safety:** email checks, a bot check at sign-in, and access tokens that expire.
+- Grew out of Internal Playstore, rebuilt from scratch for many companies. Builds are kept in Cloudflare R2, so downloads have no transfer fees.
 
 ### GearShelf
 
@@ -895,12 +972,19 @@ Problem: Microsoft App Center shut down in 2025, leaving teams without a simple 
 - Built with: Astro, TypeScript, Cloudflare Workers, D1, R2, Docker, GitHub Pages
 - Type: SaaS, Open source
 
+- [Project page](https://ritesh-dhekane.github.io/work/gearshelf)
 - [Live site](https://gearshelf.github.io/www/)
 - [Source code](https://github.com/Gearshelf/starter)
 
 Problem: Creators paste the same affiliate links under every reel and video, but can't tell which post actually sent the buyers.
 
 **In progress: the demo store and the open-source starter are live; the hosted version isn't launched yet.**
+
+#### The problem
+
+Creators paste the same affiliate links under every reel and video, but can't tell which post actually sent the buyers.
+
+#### What I built
 
 - **Try it:** five demo stores for made-up creators (tech, gaming, home, fitness, fashion), each with its own look and layout, all built from the same open-source starter with only a settings file changed.
 - **Open-source starter (MIT):** a static store with products as JSON in the repo, a GitHub Pages deploy for forks, optional privacy-friendly analytics, and an assistant skill to manage the store.

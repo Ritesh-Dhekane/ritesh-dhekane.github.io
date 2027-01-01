@@ -6,7 +6,7 @@ Give me a problem — a business website, a SaaS product, an AI tool or somethin
 
 ## Main projects
 
-- [2AM Notes Pro](https://ritesh-dhekane.github.io/2am-notes-pro/): A private study portal for MCA, BCA and MBA students (SPPU) — notes, past papers, references and official syllabi from Google Drive, with a reader, read-aloud and search.
+- [2AM Notes Pro](https://ritesh-dhekane.github.io/work/2am-notes-pro.md): A private study portal for MCA, BCA and MBA students (SPPU) — notes, past papers, references and official syllabi from Google Drive, with a reader, read-aloud and search.
 - [Swakardo](https://ritesh-dhekane.github.io/work/swakardo.md): A digital business card, one QR scan to call, WhatsApp or save the contact.
 - [Streakline](https://ritesh-dhekane.github.io/work/streakline.md): A beautiful page of anyone's public GitHub activity — heatmap, streaks, languages and top repos.
 - [md2jira](https://ritesh-dhekane.github.io/work/md2jira.md): Write a project plan in Markdown and create every Jira epic and ticket in one go.
@@ -15,24 +15,24 @@ Give me a problem — a business website, a SaaS product, an AI tool or somethin
 
 ## More projects
 
-- [Resume Builder](https://ritesh-dhekane.github.io/resume-builder/): Pick a template, fill a form, watch a live A4 preview, export a PDF.
-- [Shree Ganesha Demo & Approval Portal](https://ritesh-dhekane.github.io/shreeganesha-demo-portal/): A client portal for a jewellery store — working demos, design approvals and decisions in one place.
+- [Resume Builder](https://ritesh-dhekane.github.io/work/resume-builder.md): Pick a template, fill a form, watch a live A4 preview, export a PDF.
+- [Shree Ganesha Demo & Approval Portal](https://ritesh-dhekane.github.io/work/shreeganesha-demo-portal.md): A client portal for a jewellery store — working demos, design approvals and decisions in one place.
 - [SlideCraft](https://ritesh-dhekane.github.io/work/slidecraft.md): Describe a deck in a chat and get a PowerPoint where every element is still editable.
-- [2AM Notes](https://ritesh-dhekane.github.io/2am-notes/): A public, Markdown-first exam notes site with search and an audio reader.
+- [2AM Notes](https://ritesh-dhekane.github.io/work/2am-notes.md): A public, Markdown-first exam notes site with search and an audio reader.
 - [HRStack](https://ritesh-dhekane.github.io/work/hrstack.md): Employee management for companies — from offer letter to payroll, in one app.
 - [FeeProof](https://ritesh-dhekane.github.io/work/feeproof.md): Collect fees by UPI or bank transfer — and verify every payment in one place, without a payment gateway.
 - [RD Platforms](https://ritesh-dhekane.github.io/work/rdplatforms.md): One codebase that powers many small-business websites — a salon, a restaurant, a 3D-printing shop.
 - [PrepMate AI](https://ritesh-dhekane.github.io/work/prepmate.md): AI mock interviews — hear the questions, type your answers, get honest feedback.
-- [VendorFlow](https://ritesh-dhekane.github.io/work#vendorflow): One backend to manage products, stock and listings across Amazon, Flipkart and other marketplaces.
-- [StudentFlow](https://ritesh-dhekane.github.io/work#studentflow): Online admissions — students apply step by step and upload documents; admins review and approve.
-- [LiftLog / LifeLogs](https://ritesh-dhekane.github.io/lifelogs-web/): An offline-first fitness tracker for Android and iOS — weight, workouts, progress photos and charts, all on your phone.
-- [Selenium vs Cypress under network latency](https://ritesh-dhekane.github.io/selenium-vs-cypress-latency/): An MCA research project measuring how two test frameworks behave when the network is slow.
-- [Memory Pipelines](https://ritesh-dhekane.github.io/work#memory-pipelines): Years of photos and videos from every phone, sorted into one clean, de-duplicated library.
-- [Dev tools](https://github.com/Ritesh-Dhekane/python-tools): Small tools I build when a task repeats — page checks, document readers, OCR, repo sync.
+- [VendorFlow](https://ritesh-dhekane.github.io/work/vendorflow.md): One backend to manage products, stock and listings across Amazon, Flipkart and other marketplaces.
+- [StudentFlow](https://ritesh-dhekane.github.io/work/studentflow.md): Online admissions — students apply step by step and upload documents; admins review and approve.
+- [LiftLog / LifeLogs](https://ritesh-dhekane.github.io/work/liftlog.md): An offline-first fitness tracker for Android and iOS — weight, workouts, progress photos and charts, all on your phone.
+- [Selenium vs Cypress under network latency](https://ritesh-dhekane.github.io/work/selenium-vs-cypress.md): An MCA research project measuring how two test frameworks behave when the network is slow.
+- [Memory Pipelines](https://ritesh-dhekane.github.io/work/memory-pipelines.md): Years of photos and videos from every phone, sorted into one clean, de-duplicated library.
+- [Dev tools](https://ritesh-dhekane.github.io/work/dev-tools.md): Small tools I build when a task repeats — page checks, document readers, OCR, repo sync.
 - [Campusly](https://ritesh-dhekane.github.io/work/campusly.md): A college ERP where teachers publish notes against the syllabus, with attendance, placements and fees in one place.
 - [Clickpool](https://ritesh-dhekane.github.io/work/clickpool.md): One shared photo gallery for an event — guests scan a QR and drop their photos into the host's own Google Drive.
-- [TestFlare](https://github.com/Ritesh-Dhekane/testflare): Internal Android build distribution for teams — upload a build, testers install it from a store-style page with a QR.
-- [GearShelf](https://gearshelf.github.io/www/): A storefront for creators who share affiliate links — a page per product, every link tagged by where it was shared, every click counted.
+- [TestFlare](https://ritesh-dhekane.github.io/work/testflare.md): Internal Android build distribution for teams — upload a build, testers install it from a store-style page with a QR.
+- [GearShelf](https://ritesh-dhekane.github.io/work/gearshelf.md): A storefront for creators who share affiliate links — a page per product, every link tagged by where it was shared, every click counted.
 - [Kasrat Club](https://ritesh-dhekane.github.io/work/kasrat-club.md): Gym website, member login and a system for registrations, payments and renewals. Demo for an invented gym.
 - [Rojnishi](https://ritesh-dhekane.github.io/work/rojnishi.md): An open source daily tracker for food, gym, cardio, tasks, notes and spending. Your diary stays on your device.
 - [Nilgiri Family Clinic](https://ritesh-dhekane.github.io/work/clinic-demo.md): Clinic site with live token numbers, and a front desk for queue, patients, bills and stock. Invented clinic.
