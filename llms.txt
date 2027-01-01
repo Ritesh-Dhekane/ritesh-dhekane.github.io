@@ -35,6 +35,16 @@ Give me a problem — a business website, a SaaS product, an AI tool or somethin
 - [GearShelf](https://gearshelf.github.io/www/): A storefront for creators who share affiliate links — a page per product, every link tagged by where it was shared, every click counted.
 - [Kasrat Club](https://ritesh-dhekane.github.io/work/kasrat-club.md): Gym website, member login and a system for registrations, payments and renewals. Demo for an invented gym.
 - [Rojnishi](https://ritesh-dhekane.github.io/work/rojnishi.md): An open source daily tracker for food, gym, cardio, tasks, notes and spending. Your diary stays on your device.
+- [Nilgiri Family Clinic](https://ritesh-dhekane.github.io/work/clinic-demo.md): Clinic site with live token numbers, and a front desk for queue, patients, bills and stock. Invented clinic.
+- [Kokum Kitchen](https://ritesh-dhekane.github.io/work/restaurant-demo.md): Restaurant site with QR table ordering, a kitchen screen and bills with GST. Demo, invented restaurant.
+- [Mogra Court](https://ritesh-dhekane.github.io/work/society-demo.md): Housing society site with dues, complaints, visitors, polls and bookings. Demo for an invented society.
+- [Sabha Events](https://ritesh-dhekane.github.io/work/events-demo.md): Event tickets with QR codes, waiting lists and check-in at the gate. Demo for an invented company.
+- [Tallyleaf](https://ritesh-dhekane.github.io/work/crm-demo.md): CRM for a small sales team with leads, a pipeline board, follow-ups and reports. Demo with sample data.
+- [Jira task dashboard](https://ritesh-dhekane.github.io/work/jira-dashboard.md): Jira tasks that need attention on one fast page, with phone widgets. Demo with sample tasks.
+- [docdesk](https://ritesh-dhekane.github.io/work/docdesk.md): Reads invoices and receipts, says how sure it is of each field, and checks the sums. Runs on your computer.
+- [askdocs](https://ritesh-dhekane.github.io/work/askdocs.md): Ask your PDFs a question and get the exact passage and page, or a clear "not found". Runs locally.
+- [ragcheck](https://ritesh-dhekane.github.io/work/ragcheck.md): Scores the search half of a RAG app from the command line, including whether it refuses when it should.
+- [diskhog](https://ritesh-dhekane.github.io/work/diskhog.md): Shows what fills your disk and finds exact duplicate files. One small program that never deletes anything.
 
 ## Lab
 

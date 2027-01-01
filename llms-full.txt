@@ -991,6 +991,370 @@ of them can show how a whole day went. Rojnishi (Marathi for a daily diary) keep
 
 The code is public under the MIT licence. A hosted version is not up yet; for now you can run it yourself in a minute.
 
+### Nilgiri Family Clinic
+
+> Clinic site with live token numbers, and a front desk for queue, patients, bills and stock. Invented clinic.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Demo
+- Role: Solo developer
+- Built with: React, TypeScript, Vite, CSS
+- Type: ERP & admin, Websites
+
+- [Project page](https://ritesh-dhekane.github.io/work/clinic-demo)
+- [Live site](https://ritesh-dhekane.github.io/clinic-demo/)
+- [Demo](https://ritesh-dhekane.github.io/clinic-demo/#/staff)
+
+Problem: Patients wait for hours without knowing their turn, and the front desk runs on a paper register.
+
+#### The problem
+
+Patients sit in a full waiting room because nobody can tell them when their turn is. The desk keeps the queue,
+the bills and the medicine stock in separate registers.
+
+#### What I built
+
+- **Website:** doctors and timings, prices, the number being served now, a token for today or a booking for the week.
+- **Front desk:** walk-ins and bookings in one queue, with skip, recall, no-show and pause.
+- **Visits and bills:** notes, a printable prescription, part payments, dues and day close.
+- **Medicine stock:** low-stock and expiry warnings.
+- **Waiting room screen:** big numbers and no names.
+
+#### Interesting parts
+
+- **One fair queue.** Booked patients stand in line by their booked time and walk-ins by arrival.
+- **Honest waiting times.** An estimate appears only after five finished consultations.
+- **Separate logins.** Reception never sees clinical notes, and the doctor never sees the money.
+
+#### Good to know
+
+This is a demo and not for medical use. The clinic and every patient are invented, and the data stays in your browser.
+
+### Kokum Kitchen
+
+> Restaurant site with QR table ordering, a kitchen screen and bills with GST. Demo, invented restaurant.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Demo
+- Role: Solo developer
+- Built with: React, TypeScript, Vite, CSS
+- Type: ERP & admin, Websites
+
+- [Project page](https://ritesh-dhekane.github.io/work/restaurant-demo)
+- [Live site](https://ritesh-dhekane.github.io/restaurant-demo/)
+- [Demo](https://ritesh-dhekane.github.io/restaurant-demo/#/staff)
+
+Problem: Orders on paper slips get lost between the table, the kitchen and the bill.
+
+#### The problem
+
+A paper slip goes from the table to the kitchen to the counter, and dishes or changes get lost on the way.
+
+#### What I built
+
+- **Customers:** menu, timings and table booking. A table link opens the menu for ordering, with order status, call waiter
+  and ask for the bill.
+- **Kitchen screen:** new orders, start, ready, and a switch for sold-out dishes.
+- **Tables and bills:** move and join tables, takeaway, discounts, part cash and part UPI.
+- **Owner side:** menu editor, printable QR cards, reports and day close.
+
+#### Interesting parts
+
+- **Exact money.** Sums are kept in whole paise, so a bill split by people or by items always adds up.
+- **Old bills stay correct.** Each item keeps the price it was ordered at, and tax is fixed when the bill is made.
+- **Separate logins.** Only the owner sees cost prices and profit.
+
+#### Good to know
+
+This is a demo with sample data. It stays in your browser, so the phone and the kitchen screen share orders only
+between tabs of one browser. No money moves.
+
+### Mogra Court
+
+> Housing society site with dues, complaints, visitors, polls and bookings. Demo for an invented society.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Demo
+- Role: Solo developer
+- Built with: React, TypeScript, Vite, CSS
+- Type: ERP & admin, Websites
+
+- [Project page](https://ritesh-dhekane.github.io/work/society-demo)
+- [Live site](https://ritesh-dhekane.github.io/society-demo/)
+- [Demo](https://ritesh-dhekane.github.io/society-demo/#/signin)
+
+Problem: Housing societies run on notice boards, spreadsheets and a noisy WhatsApp group.
+
+#### The problem
+
+Dues live in a spreadsheet, complaints in a WhatsApp group and visitors in a book at the gate. Nobody has the full picture.
+
+#### What I built
+
+- **Dues:** bills, late interest, part payments, receipts and a defaulters list.
+- **Complaints:** raised by a resident, assigned by the secretary, closed only by the resident.
+- **Gate:** visitor codes, parcels and staff attendance.
+- **Community:** notices, polls, amenity booking, parking and meeting notes.
+- **Accounts:** expenses and a monthly income and expense statement.
+
+#### Interesting parts
+
+- **Clear rules for payments.** The oldest bill is cleared first, and late interest before the bill amount.
+- **Nothing disappears.** Every change of money goes into a log, and an expense can be voided but not deleted.
+- **Four logins.** Secretary, treasurer, resident and guard each see only their own work.
+
+#### Good to know
+
+This is a demo. The society, the flats and every amount are invented, the data stays in your browser, and no payment or
+message is sent.
+
+### Sabha Events
+
+> Event tickets with QR codes, waiting lists and check-in at the gate. Demo for an invented company.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Demo
+- Role: Solo developer
+- Built with: React, TypeScript, Vite, CSS
+- Type: Web apps, ERP & admin
+
+- [Project page](https://ritesh-dhekane.github.io/work/events-demo)
+- [Live site](https://ritesh-dhekane.github.io/events-demo/)
+- [Demo](https://ritesh-dhekane.github.io/events-demo/#/signin)
+
+Problem: Small events sell tickets in forms and chats, then check names off a printed list at the door.
+
+#### The problem
+
+Tickets sold through forms and chats lead to double bookings, and the gate works from a printed list.
+
+#### What I built
+
+- **Visitors:** find an event, pick a ticket, use a discount code, keep the QR ticket on the phone and save the date.
+- **Organisers:** events, ticket types, attendees, waiting list, sponsors, tasks, income and expenses.
+- **Gate:** scan or type the code, see when a ticket was already used, and undo with a reason.
+
+#### Interesting parts
+
+- **No overselling.** Both the ticket type and the total seats are checked.
+- **A waiting list that works.** When someone cancels, the first person waiting gets the seat.
+- **A ticket works once.** A cancelled ticket can never be used again.
+
+#### Good to know
+
+This is a demo with sample events. The data stays in your browser and no payment is taken. Camera scanning works only in
+some browsers, so the gate can always type the code.
+
+### Tallyleaf
+
+> CRM for a small sales team with leads, a pipeline board, follow-ups and reports. Demo with sample data.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Demo
+- Role: Solo developer
+- Built with: React, TypeScript, Vite, CSS
+- Type: ERP & admin, Web apps
+
+- [Project page](https://ritesh-dhekane.github.io/work/crm-demo)
+- [Live site](https://ritesh-dhekane.github.io/crm-demo/)
+
+Problem: Small teams lose sales because nobody remembers who to call back.
+
+#### The problem
+
+Leads sit in notebooks and chats. The sale is often lost because the follow-up never happened.
+
+#### What I built
+
+- **Today:** the follow-ups that need action, first thing.
+- **Pipeline board:** drag a lead to the next stage, or move it with the keyboard.
+- **Leads and customers:** search, filters, notes and the full history of calls, meetings and emails.
+- **Reports:** results by source, stage, month and person, each with a table and a CSV download.
+
+#### Interesting parts
+
+- **Nothing slips.** Open leads with no follow-up date get their own list.
+- **Losing teaches something.** Moving a lead to Lost asks for the reason.
+- **Separate logins.** An employee sees only their own leads, and only the owner sees results per person.
+
+#### Good to know
+
+This is a demo. The company, people and figures are invented, and the data stays in your browser.
+
+### Jira task dashboard
+
+> Jira tasks that need attention on one fast page, with phone widgets. Demo with sample tasks.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Demo
+- Role: Solo developer
+- Built with: JavaScript, Cloudflare Workers, Jira API, Java
+- Type: Tools, Mobile
+
+- [Project page](https://ritesh-dhekane.github.io/work/jira-dashboard)
+- [Live site](https://ritesh-dhekane.github.io/jira-dashboard/)
+
+Problem: Jira is slow on a phone when all you want to know is what needs attention today.
+
+#### The problem
+
+Opening Jira on a phone to see what is due today takes too many taps.
+
+#### What I built
+
+- **One page:** overdue, due soon, high priority and forgotten tasks, tasks by status, and a list with search and filters.
+- **Widgets:** an iPhone widget through the Scriptable app, and a small Android app with a home screen widget.
+- **A small Worker:** it serves the page and talks to Jira.
+
+#### Interesting parts
+
+- **The login stays on the server.** The browser never receives the Jira token.
+- **Read only.** It cannot create, change or delete anything in Jira.
+- **Keeps working when Jira does not.** It shows the last data it has, marked with its age.
+
+#### Good to know
+
+The demo shows invented tasks and is not connected to Jira. To use it for real, you run your own copy with your own Jira.
+
+### docdesk
+
+> Reads invoices and receipts, says how sure it is of each field, and checks the sums. Runs on your computer.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Open source
+- Role: Solo developer
+- Built with: Python, pypdf, MCP
+- Type: AI, Open source
+
+- [Project page](https://ritesh-dhekane.github.io/work/docdesk)
+- [Source code](https://github.com/Ritesh-Dhekane/docdesk)
+
+Problem: Typing invoices by hand is slow, and tools that guess silently are worse.
+
+#### The problem
+
+Copying figures from invoices is slow. Software that reads them often guesses, and does not say when it is guessing.
+
+#### What I built
+
+- **Reading:** type, supplier, number, dates, tax, totals and line items from PDFs with text, or plain text files.
+- **Checking:** every field shows how sure the program is and where on the page it was found. Sums are checked.
+- **Review list:** anything unsure or not adding up waits for a person.
+- **Questions:** totals come from the saved fields with exact sums, and answers name the file and page.
+- **MCP server:** AI assistants can read the documents but not change them.
+
+#### How well it works
+
+- All fields were right on 10 held-out sample documents, but those came from the same generator as the samples I built with.
+- On six awkward documents written by hand it read 27 of 31 fields. None of the misses was marked as certain.
+
+#### Good to know
+
+Scanned images are not supported. The code is public under the MIT licence, and nothing leaves your computer.
+
+### askdocs
+
+> Ask your PDFs a question and get the exact passage and page, or a clear "not found". Runs locally.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Open source
+- Role: Solo developer
+- Built with: Python, SQLite, ONNX, MCP
+- Type: AI, Open source
+
+- [Project page](https://ritesh-dhekane.github.io/work/askdocs)
+- [Source code](https://github.com/Ritesh-Dhekane/askdocs)
+
+Problem: Chat tools answer from your documents with confidence, even when the answer is not there.
+
+#### The problem
+
+Finding one line in a long lease or handbook is slow, and a chatbot may invent the answer.
+
+#### What I built
+
+- **Quotes, not guesses:** up to three passages, each with its file and page.
+- **Search by meaning:** an optional small model, so "vacation days" can find "annual leave".
+- **Three ways in:** command line, a local web page and a read-only MCP server.
+
+#### How well it works
+
+On 60 questions about three sample documents, adding meaning moved the right page to first place from 23 to 32 of the 43
+answerable questions. It still refused 16 of the 17 questions the documents do not answer.
+
+#### Good to know
+
+The documents and questions are small and written by me, so treat the numbers as a rough guide. No account or API key is needed.
+
+### ragcheck
+
+> Scores the search half of a RAG app from the command line, including whether it refuses when it should.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Open source
+- Role: Solo developer
+- Built with: Python
+- Type: AI, Open source
+
+- [Project page](https://ritesh-dhekane.github.io/work/ragcheck)
+- [Source code](https://github.com/Ritesh-Dhekane/ragcheck)
+
+Problem: It is hard to tell whether a change to a question-answering app made it better or worse.
+
+#### The problem
+
+A small change to a question-answering app can fix three questions and break four others. Without a score, nobody notices.
+
+#### What I built
+
+- **Any app:** it asks through a command or a web address, or scores answers saved earlier.
+- **Useful numbers:** right source first, right source in the top few, correct and wrong refusals, and response time.
+- **Compare two runs:** the change in each number, and the questions that got better or worse.
+- **Limits for CI:** the run fails when a number drops too low.
+
+#### Interesting parts
+
+- **Honest ranges.** Each rate comes with a 95% range, so a lucky run on 20 questions does not look like progress.
+- **Errors are not refusals.** A crash is never counted as a correct "not found".
+
+#### Good to know
+
+It checks which source was found, not the wording of the answer. It uses no AI model and has no dependencies.
+
+### diskhog
+
+> Shows what fills your disk and finds exact duplicate files. One small program that never deletes anything.
+
+- Built by: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)
+- Status: Open source
+- Role: Solo developer
+- Built with: Rust
+- Type: Tools, Open source
+
+- [Project page](https://ritesh-dhekane.github.io/work/diskhog)
+- [Source code](https://github.com/Ritesh-Dhekane/diskhog)
+
+Problem: The disk is full and nobody knows why.
+
+#### The problem
+
+Disks fill up with old build folders and second copies, and it is hard to see which.
+
+#### What I built
+
+- **Scan:** the biggest folders and files, and a total for known space-eaters such as `node_modules`, `target` and caches.
+- **Duplicates:** files with identical content, and how much space the extra copies take.
+- **JSON output:** for use in scripts.
+
+#### Interesting parts
+
+- **Read only.** It never deletes, moves or changes a file. What to do is up to you.
+- **Nothing is hidden.** Files it could not read are counted and listed.
+
+#### Good to know
+
+The code is public under the MIT licence. Build it with Cargo.
+
 ## Lab
 
 - [MacBuy](https://ritesh-dhekane.github.io/lab/macbuy/): MacBook refurbished buying companion: price reference, deal evaluator and market-day offer tracker (offline, INR).
