@@ -28,7 +28,8 @@ Copying figures from invoices is slow. Software that reads them often guesses, a
 ## How well it works
 
 - All fields were right on 10 held-out sample documents, but those came from the same generator as the samples I built with.
-- On six awkward documents written by hand it read 27 of 31 fields. None of the misses was marked as certain.
+- On eight awkward documents I did not tune it on, it read 26 of 43 fields. It was never sure and wrong, and all eight
+  went to the review list.
 
 ## Good to know
 
